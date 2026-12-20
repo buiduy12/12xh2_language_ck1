@@ -1,0 +1,3070 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Luyện tập Phần Language — Tiếng Anh 12 (Global Success)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae9;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e7f3ed;
+      --warning: #785008;
+      --warning-soft: #f5e6c4;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Masthead / Header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 72ch;
+      line-height: 1.45;
+    }
+
+    /* KPI Figure Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .figure-value--sm {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+    .figure-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      border-radius: var(--rounded);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-fill--positive { background: var(--positive); }
+
+    /* Mode Switcher inside KPI card */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      margin-top: var(--space-xs);
+    }
+    .mode-btn {
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      cursor: pointer;
+      padding: var(--space-xs) var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+    .mode-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Filter & Action Control Band */
+    .controls-band {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: var(--card-border);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .select-control {
+      min-height: 44px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2317181a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-control:hover {
+      border-color: var(--secondary);
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .btn-secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .btn-gold:hover:not(:disabled) {
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Main Asymmetric Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sidebar-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Exam Banner */
+    .exam-banner {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .exam-banner-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .exam-banner-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .exam-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--positive-soft);
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Question Card */
+    .question-wrapper {
+      container-type: inline-size;
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: fadeSlideUp var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .q-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-index-badge {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .tag-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .tag-topic {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+    .btn-bookmark {
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-bookmark:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-bookmark.is-bookmarked {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--data-2);
+    }
+
+    /* Prompt formatting */
+    .q-instruction {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .q-prompt {
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 68ch;
+    }
+    .q-blank {
+      display: inline-block;
+      min-width: 4.5rem;
+      border-bottom: 2px solid var(--secondary);
+      text-align: center;
+      font-weight: 700;
+      color: var(--secondary);
+      padding: 0 var(--space-xs);
+      margin: 0 2px;
+    }
+    .q-blank--filled-correct {
+      color: var(--positive);
+      border-bottom-color: var(--positive);
+      background: var(--positive-soft);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+    }
+    .q-blank--filled-wrong {
+      color: var(--error);
+      border-bottom-color: var(--error);
+      background: var(--error-soft);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+    }
+    .q-dialogue-box {
+      background: var(--background);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .q-dialogue-line {
+      display: grid;
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      gap: var(--space-xs);
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+    .q-dialogue-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .q-original-sentence {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    @container (max-width: 520px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .option-btn {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+    }
+    .option-text {
+      flex: 1;
+    }
+    .option-status-icon {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Option States */
+    .option-btn.is-selected {
+      background: var(--secondary-soft);
+      box-shadow: inset 0 0 0 1.5px var(--secondary);
+      border-color: var(--secondary);
+    }
+    .option-btn.is-selected .option-letter {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      box-shadow: inset 0 0 0 1px var(--positive);
+      color: var(--on-surface);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+      color: var(--on-surface);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Question Footer Actions */
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* AI Explanation Panel */
+    .ai-panel {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: fadeSlideUp var(--dur-short) var(--ease-out);
+    }
+    .ai-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--badge-radius);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ai-verdict {
+      font-weight: 700;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .ai-verdict--correct { color: var(--positive); }
+    .ai-verdict--wrong { color: var(--error); }
+    .ai-verdict--neutral { color: var(--secondary); }
+
+    .ai-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .ai-block {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .ai-block-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      letter-spacing: 0.04em;
+    }
+    .ai-block p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+    .ai-distractors {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .ai-distractors li {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      padding-left: var(--space-sm);
+      border-left: 2px solid var(--outline-variant);
+    }
+    .ai-distractors li strong {
+      color: var(--on-surface);
+    }
+    .ai-tip {
+      background: var(--tertiary-soft);
+      border-left: 3px solid var(--data-2);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    /* Focus Navigation Bar */
+    .focus-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .focus-nav-counter {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .kbd-hint {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Sidebar Dossier Cards */
+    .aside-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .aside-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .matrix-cell {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      padding: 0;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .matrix-cell:hover {
+      border-color: var(--secondary);
+      background: var(--surface-container);
+    }
+    .matrix-cell.is-current {
+      box-shadow: inset 0 0 0 2px var(--primary);
+      border-color: var(--primary);
+    }
+    .matrix-cell.is-correct {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .matrix-cell.is-wrong {
+      background: var(--error-soft);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .matrix-cell.is-selected {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .matrix-bookmark-dot {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--data-2);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      border: 1px solid var(--outline-variant);
+      display: inline-block;
+    }
+    .swatch-correct { background: var(--positive-soft); border-color: var(--positive); }
+    .swatch-wrong { background: var(--error-soft); border-color: var(--error); }
+    .swatch-selected { background: var(--secondary-soft); border-color: var(--secondary); }
+    .swatch-bookmark { background: var(--data-2); border-color: var(--data-2); border-radius: 50%; }
+
+    /* Topic Mastery List */
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .topic-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .topic-item:last-child { border-bottom: none; }
+    .topic-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.84rem;
+    }
+    .topic-name-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.84rem;
+      text-align: left;
+      cursor: pointer;
+    }
+    .topic-name-btn:hover {
+      color: var(--secondary);
+      text-decoration: underline;
+    }
+    .topic-stat {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    /* Empty State & Status Toast */
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .empty-state h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+    }
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 48ch;
+    }
+    .inline-notice {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      font-weight: 600;
+      min-height: 1.25rem;
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .matrix-grid {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .controls-band {
+        padding: var(--space-md);
+      }
+      .question-card {
+        padding: var(--space-md);
+      }
+      .matrix-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Masthead -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">TIẾNG ANH 12 · GLOBAL SUCCESS</span>
+          <span class="dossier-meta">ÔN TẬP CUỐI HỌC KÌ 1 (2026–2027) · 6 MÃ ĐỀ (1201–1206)</span>
+        </div>
+        <span class="dossier-meta">48 CÂU HỎI LANGUAGE</span>
+      </div>
+      <h1 class="title">Luyện tập Phần Language &amp; Giải thích chi tiết A.I</h1>
+      <p class="standfirst">Thực hành toàn bộ 48 câu hỏi trắc nghiệm từ 6 mã đề ôn tập (Từ vựng, Từ loại, So sánh kép, Thì &amp; Bị động, Liên từ, Mạo từ &amp; Mệnh đề quan hệ, Hội thoại, Câu đồng nghĩa) kèm đáp án chuẩn và phân tích sư phạm từ A.I.</p>
+    </header>
+
+    <!-- KPI Summary Strip -->
+    <section class="kpi-grid" aria-label="Tổng quan tiến độ học tập">
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>Tiến độ hoàn thành</span>
+          <span class="index-num">01</span>
+        </div>
+        <div class="figure-value" id="kpi-progress-val">0 / 48</div>
+        <div class="figure-sub" id="kpi-progress-sub">Chưa bắt đầu làm bài</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="kpi-progress-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>Tỉ lệ chính xác</span>
+          <span class="index-num">02</span>
+        </div>
+        <div class="figure-value" id="kpi-accuracy-val">—</div>
+        <div class="figure-sub" id="kpi-accuracy-sub">0 đúng · 0 sai</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill progress-fill--positive" id="kpi-accuracy-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>Chuyên đề cần chú ý</span>
+          <span class="index-num">03</span>
+        </div>
+        <div class="figure-value--sm" id="kpi-weakest-val">Sẵn sàng luyện tập</div>
+        <div class="figure-sub" id="kpi-weakest-sub">Hệ thống tự động phát hiện phần hay sai</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>Chế độ làm bài</span>
+          <span class="index-num">04</span>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Chọn chế độ làm bài">
+          <button type="button" class="mode-btn is-active" id="btn-mode-practice" onclick="setStudyMode('practice')">Luyện tập</button>
+          <button type="button" class="mode-btn" id="btn-mode-exam" onclick="setStudyMode('exam')">Thi thử</button>
+        </div>
+        <div class="figure-sub" id="kpi-mode-desc">Chọn đáp án để xem giải thích A.I ngay</div>
+      </div>
+    </section>
+
+    <!-- Filter & Toolbar -->
+    <section class="controls-band" aria-label="Bộ lọc câu hỏi và công cụ">
+      <div class="controls-row">
+        <div class="field-group">
+          <label class="field-label" for="filter-topic">Dạng bài &amp; Chuyên đề</label>
+          <select class="select-control" id="filter-topic" onchange="applyFilters()">
+            <option value="all">Tất cả 48 câu (3 dạng bài)</option>
+            <option value="D1">Dạng 1: Trắc nghiệm Từ vựng &amp; Ngữ pháp (36 câu)</option>
+            <option value="1.1">— 1.1. Từ vựng &amp; Cụm từ (10 câu)</option>
+            <option value="1.2">— 1.2. Từ loại / Word Form (6 câu)</option>
+            <option value="1.3">— 1.3. So sánh kép (5 câu)</option>
+            <option value="1.4">— 1.4. Thì động từ &amp; Bị động (6 câu)</option>
+            <option value="1.5">— 1.5. Liên từ (5 câu)</option>
+            <option value="1.6">— 1.6. Mạo từ &amp; Đại từ quan hệ (4 câu)</option>
+            <option value="D2">Dạng 2: Sắp xếp hội thoại (7 câu)</option>
+            <option value="D3">Dạng 3: Chọn câu đồng nghĩa (5 câu)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="filter-code">Mã đề gốc</label>
+          <select class="select-control" id="filter-code" onchange="applyFilters()">
+            <option value="all">Tất cả 6 mã đề (1201–1206)</option>
+            <option value="1201">Mã đề 1201 (8 câu)</option>
+            <option value="1202">Mã đề 1202 (8 câu)</option>
+            <option value="1203">Mã đề 1203 (8 câu)</option>
+            <option value="1204">Mã đề 1204 (8 câu)</option>
+            <option value="1205">Mã đề 1205 (8 câu)</option>
+            <option value="1206">Mã đề 1206 (8 câu)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="filter-status">Trạng thái câu hỏi</label>
+          <select class="select-control" id="filter-status" onchange="applyFilters()">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="unanswered">Chưa làm</option>
+            <option value="wrong">Làm sai (cần ôn lại)</option>
+            <option value="bookmarked">Đã đánh dấu sao</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary is-active" id="btn-view-focus" onclick="setViewType('focus')">
+            <i data-lucide="square" aria-hidden="true" width="16" height="16"></i>
+            <span>Từng câu</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-view-list" onclick="setViewType('list')">
+            <i data-lucide="list" aria-hidden="true" width="16" height="16"></i>
+            <span>Danh sách</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-toggle-all-ai" onclick="toggleRevealAllAI()">
+            <i data-lucide="sparkles" aria-hidden="true" width="16" height="16"></i>
+            <span>Mở đáp án &amp; A.I</span>
+          </button>
+        </div>
+
+        <div class="btn-group">
+          <span class="inline-notice" id="toolbar-notice" role="status" aria-live="polite"></span>
+          <button type="button" class="btn btn-secondary" onclick="exportProgressCSV()">
+            <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
+            <span>Xuất kết quả</span>
+          </button>
+          <button type="button" class="btn btn-danger-outline" id="btn-reset-all" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+            <span>Làm lại từ đầu</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Primary Question Column -->
+      <section class="main-column" aria-label="Khu vực làm bài">
+        <div id="exam-banner-container"></div>
+        <div id="questions-container"></div>
+        <div id="focus-nav-container"></div>
+      </section>
+
+      <!-- Right Dossier Sidebar -->
+      <aside class="sidebar-column" aria-label="Bảng điều hướng và thống kê">
+        <div class="aside-box">
+          <div class="aside-title">
+            <span>Sơ đồ câu hỏi</span>
+            <span class="index-num" id="matrix-count-label">48 câu</span>
+          </div>
+          <div class="matrix-grid" id="question-matrix"></div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-swatch swatch-correct"></span>Đúng</span>
+            <span class="legend-item"><span class="legend-swatch swatch-wrong"></span>Sai</span>
+            <span class="legend-item"><span class="legend-swatch swatch-selected"></span>Đã chọn</span>
+            <span class="legend-item"><span class="legend-swatch swatch-bookmark"></span>Đánh dấu</span>
+          </div>
+        </div>
+
+        <div class="aside-box">
+          <div class="aside-title">
+            <span>Năng lực theo chuyên đề</span>
+            <span class="index-num">8 mục</span>
+          </div>
+          <div class="topic-list" id="topic-mastery-list"></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="page-footer">
+      <span>Nguồn bài tập: Tổng hợp Phần Language theo dạng bài (6 mã đề 1201–1206) — Tiếng Anh 12 (Global Success), Trường THPT Bù Đằng, tỉnh Đồng Nai.</span>
+      <span>Mẹo: Dùng phím A/B/C/D để chọn đáp án và phím mũi tên ← / → để chuyển câu.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const TOPICS = [
+      { id: `1.1`, group: `D1`, name: `1.1. Từ vựng & Cụm từ` },
+      { id: `1.2`, group: `D1`, name: `1.2. Từ loại (Word Form)` },
+      { id: `1.3`, group: `D1`, name: `1.3. So sánh kép` },
+      { id: `1.4`, group: `D1`, name: `1.4. Thì & Thể bị động` },
+      { id: `1.5`, group: `D1`, name: `1.5. Liên từ` },
+      { id: `1.6`, group: `D1`, name: `1.6. Mạo từ & Đại từ quan hệ` },
+      { id: `D2`, group: `D2`, name: `Dạng 2: Sắp xếp hội thoại` },
+      { id: `D3`, group: `D3`, name: `Dạng 3: Chọn câu đồng nghĩa` }
+    ];
+
+    const QUESTIONS = [
+      // --- DẠNG 1.1: TỪ VỰNG & CỤM TỪ ---
+      {
+        id: 1,
+        code: `1201`,
+        qNum: `Question 9`,
+        topic: `1.1`,
+        type: `mcq`,
+        prompt: `Many young people move from rural areas to big cities to ______ their fortune.`,
+        options: { A: `look`, B: `seek`, C: `take`, D: `watch` },
+        answer: `B`,
+        ai: {
+          translation: `Nhiều người trẻ chuyển từ vùng nông thôn lên các thành phố lớn để tìm kiếm vận may / cơ hội đổi đời.`,
+          rule: `Cụm từ cố định (Collocation): <strong>seek one's fortune</strong> có nghĩa là đi tìm vận may, tìm kiếm cơ hội làm giàu ở nơi khác (thường gắn với chủ đề Đô thị hóa — Urbanisation trong SGK Tiếng Anh 12 Global Success).`,
+          distractors: [
+            `<strong>A. look:</strong> chỉ đi với giới từ (look for = tìm kiếm), không kết hợp trực tiếp tạo cụm <em>look one's fortune</em>.`,
+            `<strong>C. take:</strong> nghĩa là lấy/nắm giữ, không dùng trong cụm <em>take one's fortune</em>.`,
+            `<strong>D. watch:</strong> nghĩa là xem/theo dõi, sai nghĩa và sai kết hợp từ.`
+          ],
+          tip: `Ghi nhớ cặp từ hay gặp trong Unit Urbanisation: <em>seek one's fortune</em> (tìm vận may) và <em>make a living</em> (kiếm sống).`
+        }
+      },
+      {
+        id: 2,
+        code: `1201`,
+        qNum: `Question 14`,
+        topic: `1.1`,
+        type: `mcq`,
+        prompt: `All new employees must complete a two-month ______ period before signing a long-term contract.`,
+        options: { A: `bonus`, B: `shift`, C: `overtime`, D: `probation` },
+        answer: `D`,
+        ai: {
+          translation: `Tất cả nhân viên mới phải hoàn thành giai đoạn thử việc kéo dài hai tháng trước khi ký hợp đồng dài hạn.`,
+          rule: `Thuật ngữ chủ đề Việc làm (The World of Work): <strong>probation period</strong> (n) = thời gian thử việc. Ngữ cảnh có <em>new employees</em> (nhân viên mới) và <em>before signing a long-term contract</em> (trước khi ký hợp đồng dài hạn) xác nhận nghĩa thử việc.`,
+          distractors: [
+            `<strong>A. bonus:</strong> tiền thưởng.`,
+            `<strong>B. shift:</strong> ca làm việc.`,
+            `<strong>C. overtime:</strong> làm thêm giờ.`
+          ],
+          tip: `Học theo cụm danh từ: <em>two-month probation period</em> (giai đoạn thử việc 2 tháng).`
+        }
+      },
+      {
+        id: 3,
+        code: `1202`,
+        qNum: `Question 9`,
+        topic: `1.1`,
+        type: `mcq`,
+        prompt: `Many people leave small villages because of high ______ and limited career opportunities.`,
+        options: { A: `infrastructure`, B: `unemployment`, C: `entertainment`, D: `convenience` },
+        answer: `B`,
+        ai: {
+          translation: `Nhiều người rời bỏ các ngôi làng nhỏ vì tỉ lệ thất nghiệp cao và cơ hội nghề nghiệp hạn chế.`,
+          rule: `Từ vựng theo ngữ cảnh tiêu cực song song: liên từ <em>and</em> nối hai lý do khiến người dân rời làng là <strong>high unemployment</strong> (tỉ lệ thất nghiệp cao) và <em>limited career opportunities</em> (cơ hội nghề nghiệp hạn chế).`,
+          distractors: [
+            `<strong>A. infrastructure:</strong> cơ sở hạ tầng (thường nói thiếu/kém chứ không nói <em>high infrastructure</em> là lý do rời đi).`,
+            `<strong>C. entertainment:</strong> giải trí.`,
+            `<strong>D. convenience:</strong> sự tiện lợi.`
+          ],
+          tip: `Chú ý tính từ <em>high</em> đứng trước danh từ mang nghĩa tiêu cực về số liệu xã hội: <em>high unemployment</em>, <em>high crime rate</em>.`
+        }
+      },
+      {
+        id: 4,
+        code: `1202`,
+        qNum: `Question 12`,
+        topic: `1.1`,
+        type: `mcq`,
+        prompt: `Before applying for a job, candidates should carefully read the job ______ to see if they meet the requirements.`,
+        options: { A: `interview`, B: `description`, C: `salary`, D: `promotion` },
+        answer: `B`,
+        ai: {
+          translation: `Trước khi nộp đơn xin việc, ứng viên nên đọc kỹ bản mô tả công việc để xem mình có đáp ứng các yêu cầu hay không.`,
+          rule: `Cụm danh từ cố định: <strong>job description</strong> = bản mô tả công việc (nêu rõ nhiệm vụ và yêu cầu tuyển dụng).`,
+          distractors: [
+            `<strong>A. interview:</strong> buổi phỏng vấn (không dùng động từ <em>read</em>).`,
+            `<strong>C. salary:</strong> mức lương.`,
+            `<strong>D. promotion:</strong> sự thăng chức.`
+          ],
+          tip: `Động từ <em>read</em> + <em>requirements</em> là dấu hiệu nhận biết <em>job description</em>.`
+        }
+      },
+      {
+        id: 5,
+        code: `1203`,
+        qNum: `Question 9`,
+        topic: `1.1`,
+        type: `mcq`,
+        prompt: `Due to rapid urbanisation, many old factories have been pulled down to make room for ______ buildings.`,
+        options: { A: `low-paid`, B: `high-rise`, C: `part-time`, D: `well-known` },
+        answer: `B`,
+        ai: {
+          translation: `Do quá trình đô thị hóa nhanh chóng, nhiều nhà máy cũ đã bị phá dỡ để nhường chỗ cho các tòa nhà cao tầng.`,
+          rule: `Tính từ ghép chủ đề Đô thị hóa: <strong>high-rise buildings</strong> = những tòa nhà cao tầng. Cụm động từ <em>pull down</em> = phá bỏ, <em>make room for</em> = nhường chỗ cho.`,
+          distractors: [
+            `<strong>A. low-paid:</strong> được trả lương thấp (dùng cho công việc, không dùng cho tòa nhà).`,
+            `<strong>C. part-time:</strong> bán thời gian.`,
+            `<strong>D. well-known:</strong> nổi tiếng (không phản ánh đặc trưng đô thị hóa thay thế nhà máy cũ bằng chung cư/cao ốc).`
+          ],
+          tip: `Nhớ cụm: <em>high-rise buildings / skyscrapers</em> (nhà cao tầng / nhà chọc trời) luôn đi kèm chủ đề <em>rapid urbanisation</em>.`
+        }
+      },
+      {
+        id: 6,
+        code: `1203`,
+        qNum: `Question 12`,
+        topic: `1.1`,
+        type: `mcq`,
+        prompt: `Many workers prefer a ______ job because they want regular working hours from Monday to Friday.`,
+        options: { A: `shift work`, B: `nine-to-five`, C: `casual`, D: `seasonal` },
+        answer: `B`,
+        ai: {
+          translation: `Nhiều người lao động thích một công việc giờ hành chính vì họ muốn giờ làm việc cố định từ thứ Hai đến thứ Sáu.`,
+          rule: `Tính từ ghép chủ đề Nghề nghiệp: <strong>nine-to-five</strong> (job) = công việc làm theo giờ hành chính cố định (từ 9 giờ sáng đến 5 giờ chiều, thứ Hai – thứ Sáu).`,
+          distractors: [
+            `<strong>A. shift work:</strong> làm việc theo ca (giờ giấc thay đổi, không cố định thứ Hai – thứ Sáu).`,
+            `<strong>C. casual:</strong> việc làm thời vụ, tạm thời.`,
+            `<strong>D. seasonal:</strong> việc làm theo mùa vụ.`
+          ],
+          tip: `Dấu hiệu <em>regular working hours from Monday to Friday</em> chính là định nghĩa của <em>nine-to-five job</em>.`
+        }
+      },
+      {
+        id: 7,
+        code: `1204`,
+        qNum: `Question 13`,
+        topic: `1.1`,
+        type: `mcq`,
+        prompt: `Today, young people from rural areas often move to big cities to _____ better job opportunities.`,
+        options: { A: `look for`, B: `apply for`, C: `reply on`, D: `turn up` },
+        answer: `A`,
+        ai: {
+          translation: `Ngày nay, người trẻ từ các vùng nông thôn thường chuyển lên thành phố lớn để tìm kiếm cơ hội việc làm tốt hơn.`,
+          rule: `Cụm động từ (Phrasal verb): <strong>look for</strong> = tìm kiếm. Kết hợp tự nhiên với danh từ <em>better job opportunities</em>.`,
+          distractors: [
+            `<strong>B. apply for:</strong> nộp đơn xin (dùng với <em>a job, a position, a scholarship</em>, không dùng với <em>opportunities</em>).`,
+            `<strong>C. reply on:</strong> sai giới từ (đúng phải là <em>rely on</em> = dựa vào, hoặc <em>reply to</em> = hồi đáp).`,
+            `<strong>D. turn up:</strong> xuất hiện, đến nơi.`
+          ],
+          tip: `Phân biệt rõ: <em>look for job opportunities</em> (tìm cơ hội việc làm) vs <em>apply for a job</em> (nộp đơn xin một công việc cụ thể).`
+        }
+      },
+      {
+        id: 8,
+        code: `1205`,
+        qNum: `Question 9`,
+        topic: `1.1`,
+        type: `mcq`,
+        prompt: `Many young people move to big cities to look for ______ jobs.`,
+        options: { A: `well-paid`, B: `noisy`, C: `slow`, D: `dark` },
+        answer: `A`,
+        ai: {
+          translation: `Nhiều người trẻ chuyển lên thành phố lớn để tìm kiếm những công việc được trả lương cao.`,
+          rule: `Tính từ ghép: <strong>well-paid</strong> = được trả lương hậu hĩnh, lương cao (<em>well-paid jobs</em>).`,
+          distractors: [
+            `<strong>B. noisy:</strong> ồn ào.`,
+            `<strong>C. slow:</strong> chậm chạp.`,
+            `<strong>D. dark:</strong> tối tăm.`
+          ],
+          tip: `Cặp tính từ đối lập thường gặp với <em>job</em>: <em>well-paid</em> (lương cao) ↔ <em>low-paid / poorly-paid</em> (lương thấp).`
+        }
+      },
+      {
+        id: 9,
+        code: `1205`,
+        qNum: `Question 14`,
+        topic: `1.1`,
+        type: `mcq`,
+        prompt: `Students should learn good ______ skills before getting a job.`,
+        options: { A: `communication`, B: `weather`, C: `fruit`, D: `ticket` },
+        answer: `A`,
+        ai: {
+          translation: `Học sinh nên học các kỹ năng giao tiếp tốt trước khi đi làm.`,
+          rule: `Cụm danh từ thông dụng: <strong>communication skills</strong> = kỹ năng giao tiếp.`,
+          distractors: [
+            `<strong>B. weather:</strong> thời tiết.`,
+            `<strong>C. fruit:</strong> trái cây.`,
+            `<strong>D. ticket:</strong> vé.`
+          ],
+          tip: `Các cụm kỹ năng phổ biến trong bài thi: <em>communication skills</em> (giao tiếp), <em>time-management skills</em> (quản lý thời gian), <em>teamwork skills</em> (làm việc nhóm).`
+        }
+      },
+      {
+        id: 10,
+        code: `1206`,
+        qNum: `Question 9`,
+        topic: `1.1`,
+        type: `mcq`,
+        prompt: `Uncle Ho ______ his whole life to fighting for the independence and freedom of Viet Nam.`,
+        options: { A: `attended`, B: `adopted`, C: `attacked`, D: `devoted` },
+        answer: `D`,
+        ai: {
+          translation: `Bác Hồ đã cống hiến trọn đời mình cho cuộc đấu tranh giành độc lập và tự do cho Việt Nam.`,
+          rule: `Cấu trúc động từ đi với giới từ <em>to</em>: <strong>devote + one's life + to + V-ing / Noun</strong> = cống hiến cuộc đời cho việc gì.`,
+          distractors: [
+            `<strong>A. attended:</strong> tham dự (không dùng cấu trúc <em>attend one's life to</em>).`,
+            `<strong>B. adopted:</strong> nhận nuôi, áp dụng.`,
+            `<strong>C. attacked:</strong> tấn công.`
+          ],
+          tip: `Lưu ý đặc biệt: chữ <em>to</em> trong <em>devote ... to</em> là giới từ nên động từ phía sau phải chia ở dạng <strong>V-ing</strong> (<em>to fighting</em>).`
+        }
+      },
+
+      // --- DẠNG 1.2: TỪ LOẠI (WORD FORM) ---
+      {
+        id: 11,
+        code: `1201`,
+        qNum: `Question 13`,
+        topic: `1.2`,
+        type: `mcq`,
+        prompt: `There is a job ______ for a receptionist at the new hotel near the beach.`,
+        options: { A: `vacant`, B: `vacancy`, C: `vacantly`, D: `vacate` },
+        answer: `B`,
+        ai: {
+          translation: `Đang có một vị trí tuyển dụng nhân viên lễ tân tại khách sạn mới gần bãi biển.`,
+          rule: `Vị trí từ loại: Sau mạo từ <em>a</em> và danh từ ghép bổ nghĩa <em>job</em> cần một <strong>Danh từ</strong> đếm được số ít → <strong>vacancy</strong> (vị trí trống, chỗ cần tuyển).`,
+          distractors: [
+            `<strong>A. vacant (adj):</strong> trống, bỏ không (ví dụ: <em>a vacant seat</em>).`,
+            `<strong>C. vacantly (adv):</strong> một cách ngơ ngác, trống rỗng.`,
+            `<strong>D. vacate (v):</strong> rời bỏ, bỏ trống.`
+          ],
+          tip: `Cụm từ vàng Unit 5: <em>job vacancy</em> = vị trí việc làm đang cần tuyển.`
+        }
+      },
+      {
+        id: 12,
+        code: `1202`,
+        qNum: `Question 14`,
+        topic: `1.2`,
+        type: `mcq`,
+        prompt: `Air pollution in industrial zones has become ______ worse over the past few years.`,
+        options: { A: `increasing`, B: `increase`, C: `increased`, D: `increasingly` },
+        answer: `D`,
+        ai: {
+          translation: `Ô nhiễm không khí tại các khu công nghiệp đã trở nên ngày càng tồi tệ hơn trong vài năm qua.`,
+          rule: `Vị trí từ loại: Đứng trước tính từ so sánh hơn <em>worse</em> để bổ nghĩa cho mức độ của tính từ đó, ta cần một <strong>Trạng từ</strong> → <strong>increasingly</strong> (ngày càng tăng, ngày càng).`,
+          distractors: [
+            `<strong>A. increasing (adj/V-ing):</strong> đang tăng (bổ nghĩa cho danh từ, không đứng trước <em>worse</em>).`,
+            `<strong>B. increase (v/n):</strong> tăng lên / sự gia tăng.`,
+            `<strong>C. increased (adj/V-ed):</strong> đã tăng.`
+          ],
+          tip: `Công thức nhận diện nhanh: <em>become / get + <strong>adv (-ly)</strong> + adj</em> (ví dụ: <em>increasingly worse / increasingly popular</em>).`
+        }
+      },
+      {
+        id: 13,
+        code: `1203`,
+        qNum: `Question 14`,
+        topic: `1.2`,
+        type: `mcq`,
+        prompt: `Graduates with good digital skills and relevant ______ are more likely to get high-paying jobs.`,
+        options: { A: `qualify`, B: `qualified`, C: `qualifications`, D: `qualifying` },
+        answer: `C`,
+        ai: {
+          translation: `Sinh viên tốt nghiệp có kỹ năng số tốt và bằng cấp phù hợp có nhiều khả năng tìm được việc làm lương cao hơn.`,
+          rule: `Cấu trúc song song & Từ loại: Liên từ <em>and</em> nối hai cụm danh từ <em>good digital skills</em> và <em>relevant ______</em>. Sau tính từ <em>relevant</em> (phù hợp, liên quan) cần một <strong>Danh từ</strong> → <strong>qualifications</strong> (bằng cấp, chứng chỉ chuyên môn).`,
+          distractors: [
+            `<strong>A. qualify (v):</strong> đủ điều kiện, cấp bằng.`,
+            `<strong>B. qualified (adj):</strong> có đủ năng lực, trình độ.`,
+            `<strong>D. qualifying (adj/V-ing):</strong> mang tính vòng loại / đủ điều kiện.`
+          ],
+          tip: `Khi thấy dạng <em>[Adj + N] and [Adj + ____]</em>, chỗ trống chắc chắn là <strong>Danh từ</strong>.`
+        }
+      },
+      {
+        id: 14,
+        code: `1204`,
+        qNum: `Question 9`,
+        topic: `1.2`,
+        type: `mcq`,
+        prompt: `As a shop assistant, I am ___________ for welcoming guests and selling goods to them.`,
+        options: { A: `responsible`, B: `respond`, C: `responsibly`, D: `responsibility` },
+        answer: `A`,
+        ai: {
+          translation: `Là một nhân viên bán hàng, tôi chịu trách nhiệm chào đón khách và bán hàng cho họ.`,
+          rule: `Vị trí từ loại: Sau động từ to-be <em>am</em> và trước giới từ <em>for</em> là cấu trúc cố định <strong>be responsible for + V-ing</strong> (chịu trách nhiệm làm gì) → cần <strong>Tính từ</strong> <em>responsible</em>.`,
+          distractors: [
+            `<strong>B. respond (v):</strong> phản hồi, đáp lại.`,
+            `<strong>C. responsibly (adv):</strong> một cách có trách nhiệm.`,
+            `<strong>D. responsibility (n):</strong> trách nhiệm (nếu dùng danh từ phải là <em>have responsibility for</em> hoặc <em>take responsibility for</em>).`
+          ],
+          tip: `Phân biệt 2 cấu trúc hay thi: <em>be responsible for</em> (adj) vs <em>take responsibility for</em> (noun).`
+        }
+      },
+      {
+        id: 15,
+        code: `1204`,
+        qNum: `Question 10`,
+        topic: `1.2`,
+        type: `mcq`,
+        prompt: `The political _________________ of the city attracts businesses and investors.`,
+        options: { A: `stable`, B: `stability`, C: `stably`, D: `stabilize` },
+        answer: `B`,
+        ai: {
+          translation: `Sự ổn định chính trị của thành phố thu hút các doanh nghiệp và nhà đầu tư.`,
+          rule: `Vị trí từ loại: Trong cụm danh từ làm chủ ngữ <em>The political ______ of the city</em>, đứng sau mạo từ <em>The</em> + tính từ <em>political</em> và trước giới từ <em>of</em> phải là một <strong>Danh từ</strong> → <strong>stability</strong> (sự ổn định).`,
+          distractors: [
+            `<strong>A. stable (adj):</strong> ổn định.`,
+            `<strong>C. stably (adv):</strong> một cách ổn định.`,
+            `<strong>D. stabilize (v):</strong> làm cho ổn định.`
+          ],
+          tip: `Khung nhận dạng 100% là Danh từ: <em>The + Adj + <strong>[Noun]</strong> + of...</em>`
+        }
+      },
+      {
+        id: 16,
+        code: `1206`,
+        qNum: `Question 14`,
+        topic: `1.2`,
+        type: `mcq`,
+        prompt: `Urbanisation has brought significant economic ______ to many rural areas.`,
+        options: { A: `development`, B: `develop`, C: `developing`, D: `developer` },
+        answer: `A`,
+        ai: {
+          translation: `Đô thị hóa đã mang lại sự phát triển kinh tế đáng kể cho nhiều vùng nông thôn.`,
+          rule: `Vị trí từ loại: Đứng sau động từ <em>brought</em> và hai tính từ bổ nghĩa <em>significant economic</em> cần một <strong>Danh từ</strong> chỉ khái niệm trừu tượng → <strong>development</strong> (sự phát triển).`,
+          distractors: [
+            `<strong>B. develop (v):</strong> phát triển.`,
+            `<strong>C. developing (adj):</strong> đang phát triển (như <em>developing countries</em>).`,
+            `<strong>D. developer (n):</strong> nhà phát triển, chủ đầu tư (chỉ người/công ty, không hợp cụm <em>economic developer</em> trong ngữ cảnh này).`
+          ],
+          tip: `Phân biệt danh từ đuôi <em>-ment</em> (chỉ sự việc/quá trình: <em>development</em>) và <em>-er</em> (chỉ người/vật thực hiện: <em>developer</em>).`
+        }
+      },
+
+      // --- DẠNG 1.3: SO SÁNH KÉP (DOUBLE COMPARATIVES) ---
+      {
+        id: 17,
+        code: `1201`,
+        qNum: `Question 11`,
+        topic: `1.3`,
+        type: `mcq`,
+        prompt: `The more crowded the city becomes, ______ the housing shortage gets.`,
+        options: { A: `the worse`, B: `worse`, C: `the worst`, D: `badly` },
+        answer: `A`,
+        ai: {
+          translation: `Thành phố càng trở nên đông đúc thì tình trạng thiếu nhà ở càng trở nên tồi tệ hơn.`,
+          rule: `Cấu trúc So sánh kép (Càng... càng...): <strong>The + so sánh hơn + S + V, the + so sánh hơn + S + V</strong>. Tính từ gốc ở đây là <em>bad</em> (vì đi với động từ nối <em>gets</em>) và dạng so sánh hơn bất quy tắc của <em>bad</em> là <em>worse</em> → <strong>the worse</strong>.`,
+          distractors: [
+            `<strong>B. worse:</strong> thiếu mạo từ <em>the</em> bắt buộc ở vế hai của so sánh kép.`,
+            `<strong>C. the worst:</strong> là dạng so sánh nhất, sai cấu trúc so sánh kép.`,
+            `<strong>D. badly:</strong> trạng từ dạng nguyên mẫu, không có <em>the</em> và không so sánh hơn.`
+          ],
+          tip: `Nhớ kỹ bảng bất quy tắc: <em>good/well → better</em>; <em>bad/badly → worse</em>; <em>many/much → more</em>; <em>little → less</em>.`
+        }
+      },
+      {
+        id: 18,
+        code: `1202`,
+        qNum: `Question 11`,
+        topic: `1.3`,
+        type: `mcq`,
+        prompt: `The ______ a city grows, the more electricity and clean water its residents need.`,
+        options: { A: `largest`, B: `large`, C: `larger`, D: `largely` },
+        answer: `C`,
+        ai: {
+          translation: `Thành phố phát triển càng lớn thì cư dân của nó càng cần nhiều điện và nước sạch hơn.`,
+          rule: `Cấu trúc So sánh kép: <strong>The + tính từ so sánh hơn + S + V, the + more + N + S + V</strong>. <em>Large</em> là tính từ ngắn (1 âm tiết, tận cùng bằng <em>-e</em>) nên thêm <em>-r</em> thành <strong>larger</strong>.`,
+          distractors: [
+            `<strong>A. largest:</strong> so sánh nhất, sai cấu trúc.`,
+            `<strong>B. large:</strong> dạng nguyên mẫu, chưa chia so sánh hơn.`,
+            `<strong>D. largely:</strong> trạng từ nghĩa là "phần lớn", sai dạng.`
+          ],
+          tip: `Kiểm tra nhanh 2 vế: hễ thấy <em>The ___..., the more...</em> thì chỗ trống bắt buộc phải là dạng <strong>so sánh hơn</strong>.`
+        }
+      },
+      {
+        id: 19,
+        code: `1203`,
+        qNum: `Question 11`,
+        topic: `1.3`,
+        type: `mcq`,
+        prompt: `The ______ you prepare for a job interview, the more confident you will feel.`,
+        options: { A: `better`, B: `best`, C: `good`, D: `well` },
+        answer: `A`,
+        ai: {
+          translation: `Bạn chuẩn bị cho buổi phỏng vấn xin việc càng kỹ thì bạn sẽ càng cảm thấy tự tin hơn.`,
+          rule: `Cấu trúc So sánh kép: Động từ thường <em>prepare</em> cần trạng từ <em>well</em> bổ nghĩa. Dạng so sánh hơn của <em>well</em> là <strong>better</strong> → <em>The better you prepare...</em>`,
+          distractors: [
+            `<strong>B. best:</strong> so sánh nhất.`,
+            `<strong>C. good / D. well:</strong> dạng nguyên mẫu, không dùng trong <em>The + so sánh hơn</em>.`
+          ],
+          tip: `Cẩn thận bẫy giữa <em>good/well</em> (nguyên mẫu) và <em>better</em> (so sánh hơn) — cả hai đều biến thành <em>better</em> khi chia so sánh hơn.`
+        }
+      },
+      {
+        id: 20,
+        code: `1204`,
+        qNum: `Question 12`,
+        topic: `1.3`,
+        type: `mcq`,
+        prompt: `The more people move into big cities, ______ the unemployment is.`,
+        options: { A: `the highest`, B: `the higher`, C: `higher`, D: `the more high` },
+        answer: `B`,
+        ai: {
+          translation: `Càng nhiều người chuyển đến các thành phố lớn thì tỉ lệ thất nghiệp càng cao.`,
+          rule: `Cấu trúc So sánh kép: Vế sau thiếu cả mạo từ <em>the</em> và tính từ so sánh hơn. <em>High</em> là tính từ 1 âm tiết → so sánh hơn là <em>higher</em> → <strong>the higher</strong>.`,
+          distractors: [
+            `<strong>A. the highest:</strong> so sánh nhất, sai cấu trúc.`,
+            `<strong>C. higher:</strong> thiếu <em>the</em> đứng trước.`,
+            `<strong>D. the more high:</strong> sai quy tắc vì <em>high</em> là tính từ ngắn, không dùng <em>more</em>.`
+          ],
+          tip: `Luôn kiểm tra đủ 2 yếu tố ở mỗi vế: (1) Có chữ <em>the</em> đứng đầu vế và (2) Tính/trạng từ đã chia đúng dạng so sánh hơn chưa.`
+        }
+      },
+      {
+        id: 21,
+        code: `1205`,
+        qNum: `Question 11`,
+        topic: `1.3`,
+        type: `mcq`,
+        prompt: `The ______ the city is, the ______ it is to find a quiet place.`,
+        options: { A: `big / hard`, B: `bigger / harder`, C: `biggest / hardest`, D: `more big / more hard` },
+        answer: `B`,
+        ai: {
+          translation: `Thành phố càng lớn thì càng khó để tìm được một nơi yên tĩnh.`,
+          rule: `Cấu trúc So sánh kép với 2 tính từ ngắn: <em>big</em> (1 âm tiết, kết thúc bằng nguyên âm + phụ âm → gấp đôi chữ <em>g</em> thành <em>bigger</em>) và <em>hard</em> (1 âm tiết → <em>harder</em>).`,
+          distractors: [
+            `<strong>A. big / hard:</strong> dạng nguyên mẫu.`,
+            `<strong>C. biggest / hardest:</strong> so sánh nhất.`,
+            `<strong>D. more big / more hard:</strong> sai quy tắc cấu tạo so sánh hơn của tính từ ngắn.`
+          ],
+          tip: `Gấp đôi phụ âm cuối khi tính từ ngắn dạng CVC (phụ âm – nguyên âm – phụ âm): <em>big → bigger</em>, <em>hot → hotter</em>.`
+        }
+      },
+
+      // --- DẠNG 1.4: THÌ ĐỘNG TỪ & THỂ BỊ ĐỘNG ---
+      {
+        id: 22,
+        code: `1201`,
+        qNum: `Question 10`,
+        topic: `1.4`,
+        type: `mcq`,
+        prompt: `This is the first time our city ______ a modern metro line to reduce traffic congestion.`,
+        options: { A: `builds`, B: `built`, C: `has built`, D: `was building` },
+        answer: `C`,
+        ai: {
+          translation: `Đây là lần đầu tiên thành phố chúng ta xây dựng một tuyến tàu điện ngầm hiện đại để giảm ùn tắc giao thông.`,
+          rule: `Cấu trúc cố định với thì <strong>Hiện tại hoàn thành</strong>: <strong>This/It is the first (second, third...) time + S + have/has + V3/ed</strong>.`,
+          distractors: [
+            `<strong>A. builds:</strong> thì Hiện tại đơn.`,
+            `<strong>B. built:</strong> thì Quá khứ đơn (chỉ dùng nếu phía trước là <em>That/It <u>was</u> the first time</em>).`,
+            `<strong>D. was building:</strong> thì Quá khứ tiếp diễn.`
+          ],
+          tip: `Mẹo nhớ: Thấy <em>This <strong>is</strong> the first time</em> → chọn ngay <strong>have/has + V3/ed</strong>.`
+        }
+      },
+      {
+        id: 23,
+        code: `1202`,
+        qNum: `Question 10`,
+        topic: `1.4`,
+        type: `mcq`,
+        prompt: `Since the new bridge ______, travelling between the two sides of the river has become much faster.`,
+        options: { A: `was built`, B: `has built`, C: `builds`, D: `is building` },
+        answer: `A`,
+        ai: {
+          translation: `Kể từ khi cây cầu mới được xây dựng, việc đi lại giữa hai bờ sông đã trở nên nhanh hơn nhiều.`,
+          rule: `Quy tắc phối hợp thì với <strong>Since</strong>: <strong>Since + S + V (Quá khứ đơn), S + have/has + V3/ed (Hiện tại hoàn thành)</strong>. Chủ ngữ là vật (<em>the new bridge</em> — cây cầu) không thể tự xây mà phải <em>được xây</em> → chia <strong>Bị động Quá khứ đơn: was built</strong>.`,
+          distractors: [
+            `<strong>B. has built:</strong> sai thì (sau <em>Since</em> dùng QKĐ) và sai thể chủ động.`,
+            `<strong>C. builds:</strong> Hiện tại đơn, sai thì và sai nghĩa bị động.`,
+            `<strong>D. is building:</strong> Hiện tại tiếp diễn chủ động.`
+          ],
+          tip: `Cẩn thận bẫy kép: vừa kiểm tra thì sau <em>Since</em> (Quá khứ đơn), vừa kiểm tra chủ ngữ vật hay người để chọn <strong>Bị động</strong>!`
+        }
+      },
+      {
+        id: 24,
+        code: `1203`,
+        qNum: `Question 10`,
+        topic: `1.4`,
+        type: `mcq`,
+        prompt: `Over the last ten years, the population of this industrial city ______ by nearly fifty percent.`,
+        options: { A: `increases`, B: `increased`, C: `has increased`, D: `had increased` },
+        answer: `C`,
+        ai: {
+          translation: `Trong suốt mười năm qua, dân số của thành phố công nghiệp này đã tăng gần năm mươi phần trăm.`,
+          rule: `Dấu hiệu nhận biết thì <strong>Hiện tại hoàn thành</strong>: Cụm trạng ngữ <strong>Over the last/past + khoảng thời gian</strong> (<em>Over the last ten years</em>) diễn tả sự việc kéo dài từ quá khứ đến hiện tại → dùng <strong>has increased</strong> (chủ ngữ <em>the population</em> số ít).`,
+          distractors: [
+            `<strong>A. increases:</strong> Hiện tại đơn (diễn tả thói quen/sự thật chung).`,
+            `<strong>B. increased:</strong> Quá khứ đơn (dùng cho mốc thời gian chấm dứt hoàn toàn như <em>in 2015</em>, <em>ten years ago</em>).`,
+            `<strong>D. had increased:</strong> Quá khứ hoàn thành (phải có mốc/hành động quá khứ khác làm chuẩn).`
+          ],
+          tip: `Các dấu hiệu chắc chắn của Hiện tại hoàn thành trong Global Success 12: <em>over the last/past + thời gian</em>, <em>in recent years</em>, <em>so far</em>, <em>since</em>.`
+        }
+      },
+      {
+        id: 25,
+        code: `1204`,
+        qNum: `Question 14`,
+        topic: `1.4`,
+        type: `mcq`,
+        prompt: `For the last 20 years, we ________ significant changes in the world of science and technology.`,
+        options: { A: `witness`, B: `have witnessed`, C: `witnessed`, D: `are witnessing` },
+        answer: `B`,
+        ai: {
+          translation: `Trong 20 năm qua, chúng ta đã chứng kiến những thay đổi đáng kể trong thế giới khoa học và công nghệ.`,
+          rule: `Dấu hiệu nhận biết thì <strong>Hiện tại hoàn thành</strong>: Cụm <strong>For the last 20 years</strong> (trong suốt 20 năm qua cho tới nay) → chia <strong>have witnessed</strong> với chủ ngữ <em>we</em>.`,
+          distractors: [
+            `<strong>A. witness:</strong> Hiện tại đơn.`,
+            `<strong>C. witnessed:</strong> Quá khứ đơn.`,
+            `<strong>D. are witnessing:</strong> Hiện tại tiếp diễn.`
+          ],
+          tip: `Phân biệt: <em>20 years ago</em> → Quá khứ đơn; <em>For the last 20 years</em> → Hiện tại hoàn thành.`
+        }
+      },
+      {
+        id: 26,
+        code: `1206`,
+        qNum: `Question 11`,
+        topic: `1.4`,
+        type: `mcq`,
+        prompt: `While General Vo Nguyen Giap ______ the army, he won many important battles.`,
+        options: { A: `leads`, B: `has led`, C: `was leading`, D: `will lead` },
+        answer: `C`,
+        ai: {
+          translation: `Trong khi Đại tướng Võ Nguyên Giáp đang lãnh đạo quân đội, ông đã giành thắng lợi trong nhiều trận đánh quan trọng.`,
+          rule: `Phối hợp thì <strong>While</strong> trong quá khứ: Diễn tả một hành động đang diễn ra liên tục trong quá khứ (<strong>Quá khứ tiếp diễn: was leading</strong>) thì một hành động khác xảy ra trong khoảng thời gian đó (<strong>Quá khứ đơn: won</strong>).`,
+          distractors: [
+            `<strong>A. leads:</strong> Hiện tại đơn (lệch thì với <em>won</em>).`,
+            `<strong>B. has led:</strong> Hiện tại hoàn thành.`,
+            `<strong>D. will lead:</strong> Tương lai đơn.`
+          ],
+          tip: `Trong Unit 1 (Life stories we admire), thấy <em>While + S + ____, S + V-ed</em> thì 99% chọn <strong>was/were + V-ing</strong>.`
+        }
+      },
+      {
+        id: 27,
+        code: `1206`,
+        qNum: `Question 13`,
+        topic: `1.4`,
+        type: `mcq`,
+        prompt: `The first high-rise building in this area ______ in 2010.`,
+        options: { A: `built`, B: `was building`, C: `has built`, D: `was built` },
+        answer: `D`,
+        ai: {
+          translation: `Tòa nhà cao tầng đầu tiên ở khu vực này được xây dựng vào năm 2010.`,
+          rule: `Thì Quá khứ đơn & Thể bị động: Có mốc thời gian xác định trong quá khứ (<em>in 2010</em>) nên dùng Quá khứ đơn. Chủ ngữ là <em>The first high-rise building</em> (vật, chịu tác động xây dựng) → dùng <strong>Bị động Quá khứ đơn: was built</strong>.`,
+          distractors: [
+            `<strong>A. built:</strong> Quá khứ đơn nhưng ở thể chủ động (tòa nhà không tự xây).`,
+            `<strong>B. was building:</strong> Quá khứ tiếp diễn chủ động.`,
+            `<strong>C. has built:</strong> Hiện tại hoàn thành chủ động (không đi với mốc <em>in 2010</em>).`
+          ],
+          tip: `Hễ thấy mốc <em>in + năm quá khứ</em> (in 2010) là loại ngay Hiện tại hoàn thành, sau đó xét Chủ động hay Bị động.`
+        }
+      },
+
+      // --- DẠNG 1.5: LIÊN TỪ (CONJUNCTIONS) ---
+      {
+        id: 28,
+        code: `1201`,
+        qNum: `Question 12`,
+        topic: `1.5`,
+        type: `mcq`,
+        prompt: `Working as a nurse is challenging, ______ it is very rewarding because you can help sick people.`,
+        options: { A: `so`, B: `or`, C: `yet`, D: `for` },
+        answer: `C`,
+        ai: {
+          translation: `Làm y tá rất nhiều thử thách, nhưng lại vô cùng xứng đáng vì bạn có thể giúp đỡ người bệnh.`,
+          rule: `Liên từ kết hợp (FANBOYS): Hai mệnh đề có ý nghĩa tương phản nhau: <em>challenging</em> (đầy thử thách, vất vả) ↔ <em>very rewarding</em> (rất đáng giá, ý nghĩa). Vì vậy dùng liên từ chỉ sự tương phản <strong>yet</strong> (= <em>but</em>: nhưng, vậy mà).`,
+          distractors: [
+            `<strong>A. so:</strong> vì vậy (chỉ kết quả).`,
+            `<strong>B. or:</strong> hoặc là (chỉ sự lựa chọn).`,
+            `<strong>D. for:</strong> bởi vì (chỉ nguyên nhân).`
+          ],
+          tip: `Nhớ bộ FANBOYS: <strong>F</strong>or (vì) – <strong>A</strong>nd (và) – <strong>N</strong>or (cũng không) – <strong>B</strong>ut (nhưng) – <strong>O</strong>r (hoặc) – <strong>Y</strong>et (tuy nhiên/nhưng) – <strong>S</strong>o (vì vậy).`
+        }
+      },
+      {
+        id: 29,
+        code: `1202`,
+        qNum: `Question 13`,
+        topic: `1.5`,
+        type: `mcq`,
+        prompt: `Tom submitted his application early ______ he could get a chance to be interviewed first.`,
+        options: { A: `whereas`, B: `although`, C: `so that`, D: `however` },
+        answer: `C`,
+        ai: {
+          translation: `Tom đã nộp đơn xin việc sớm để anh ấy có thể có cơ hội được phỏng vấn đầu tiên.`,
+          rule: `Liên từ chỉ mục đích: <strong>so that + S + could/can + V</strong> = để mà. Mệnh đề sau có <em>could get</em> (khả năng/mục đích đạt được) khớp hoàn toàn với <em>so that</em>.`,
+          distractors: [
+            `<strong>A. whereas:</strong> trong khi đó (chỉ sự đối lập).`,
+            `<strong>B. although:</strong> mặc dù (chỉ sự nhượng bộ).`,
+            `<strong>D. however:</strong> tuy nhiên (trạng từ liên kết, phải đi kèm dấu chấm/chấm phẩy và dấu phẩy).`
+          ],
+          tip: `Dấu hiệu nhận diện nhanh của <em>so that</em>: vế sau thường xuất hiện <em>can / could / will / would + V</em>.`
+        }
+      },
+      {
+        id: 30,
+        code: `1203`,
+        qNum: `Question 13`,
+        topic: `1.5`,
+        type: `mcq`,
+        prompt: `She decided to turn down the job offer ______ the workplace was too far from her home.`,
+        options: { A: `although`, B: `whereas`, C: `because`, D: `so that` },
+        answer: `C`,
+        ai: {
+          translation: `Cô ấy quyết định từ chối lời mời làm việc bởi vì nơi làm việc quá xa nhà cô ấy.`,
+          rule: `Liên từ chỉ nguyên nhân: <strong>because + mệnh đề</strong> (bởi vì). Việc nơi làm việc quá xa là nguyên nhân dẫn đến quyết định từ chối công việc (<em>turn down the job offer</em>).`,
+          distractors: [
+            `<strong>A. although:</strong> mặc dù (tương phản, sai logic).`,
+            `<strong>B. whereas:</strong> trong khi đó (đối chiếu 2 đối tượng).`,
+            `<strong>D. so that:</strong> để mà (chỉ mục đích).`
+          ],
+          tip: `Học thêm cụm động từ <em>turn down</em> = từ chối (= <em>refuse / reject</em>).`
+        }
+      },
+      {
+        id: 31,
+        code: `1204`,
+        qNum: `Question 11`,
+        topic: `1.5`,
+        type: `mcq`,
+        prompt: `My grandparents don’t want to live in the city ______ they don't like the crowded streets and the traffic jams.`,
+        options: { A: `although`, B: `if`, C: `so that`, D: `because` },
+        answer: `D`,
+        ai: {
+          translation: `Ông bà tôi không muốn sống ở thành phố bởi vì ông bà không thích đường phố đông đúc và cảnh kẹt xe.`,
+          rule: `Liên từ chỉ nguyên nhân: Vế sau giải thích lý do cho hành động ở vế trước → dùng <strong>because</strong> + mệnh đề.`,
+          distractors: [
+            `<strong>A. although:</strong> mặc dù.`,
+            `<strong>B. if:</strong> nếu (điều kiện).`,
+            `<strong>C. so that:</strong> để mà (mục đích).`
+          ],
+          tip: `Xác định quan hệ logic 2 vế: Kết quả (không muốn sống ở phố) ← Nguyên nhân (không thích đông đúc, kẹt xe) → chọn <em>because</em>.`
+        }
+      },
+      {
+        id: 32,
+        code: `1205`,
+        qNum: `Question 13`,
+        topic: `1.5`,
+        type: `mcq`,
+        prompt: `She likes many outdoor activities, ______ cycling and jogging.`,
+        options: { A: `such as`, B: `because of`, C: `instead of`, D: `in front of` },
+        answer: `A`,
+        ai: {
+          translation: `Cô ấy thích nhiều hoạt động ngoài trời, chẳng hạn như đạp xe và chạy bộ.`,
+          rule: `Cụm giới từ liệt kê ví dụ: <strong>such as</strong> = chẳng hạn như, ví dụ như (đứng sau danh từ chung <em>outdoor activities</em> để liệt kê các ví dụ cụ thể là <em>cycling and jogging</em>).`,
+          distractors: [
+            `<strong>B. because of:</strong> bởi vì (+ N/V-ing).`,
+            `<strong>C. instead of:</strong> thay vì.`,
+            `<strong>D. in front of:</strong> ở phía trước.`
+          ],
+          tip: `Cấu trúc quen thuộc: <em>Danh từ chung (many activities/problems), <strong>such as</strong> + Ví dụ 1 and Ví dụ 2</em>.`
+        }
+      },
+
+      // --- DẠNG 1.6: MẠO TỪ & ĐẠI TỪ QUAN HỆ ---
+      {
+        id: 33,
+        code: `1205`,
+        qNum: `Question 10`,
+        topic: `1.6`,
+        type: `mcq`,
+        prompt: `My brother wants to buy ______ new bicycle to go to work.`,
+        options: { A: `a`, B: `an`, C: `the`, D: `Ø (no article)` },
+        answer: `A`,
+        ai: {
+          translation: `Anh trai tôi muốn mua một chiếc xe đạp mới để đi làm.`,
+          rule: `Mạo từ không xác định: <em>new bicycle</em> là danh từ đếm được số ít được nhắc đến lần đầu, chưa xác định cụ thể chiếc xe nào, và từ đứng ngay sau chỗ trống (<em>new</em>) bắt đầu bằng phụ âm /n/ → dùng <strong>a</strong>.`,
+          distractors: [
+            `<strong>B. an:</strong> chỉ dùng trước âm nguyên âm (u, e, o, a, i).`,
+            `<strong>C. the:</strong> dùng khi danh từ đã xác định hoặc được nhắc đến trước đó.`,
+            `<strong>D. Ø:</strong> danh từ đếm được số ít không thể đứng một mình mà thiếu mạo từ/từ hạn định.`
+          ],
+          tip: `Nhớ xét âm đầu của từ đứng <em>ngay sau</em> mạo từ (tức là chữ <em>new</em> /njuː/), không phải danh từ chính ở cuối.`
+        }
+      },
+      {
+        id: 34,
+        code: `1206`,
+        qNum: `Question 10`,
+        topic: `1.6`,
+        type: `mcq`,
+        prompt: `Our class organized a recycling campaign last week. ______ campaign was a great success.`,
+        options: { A: `The`, B: `A`, C: `An`, D: `Ø (no article)` },
+        answer: `A`,
+        ai: {
+          translation: `Lớp chúng tôi đã tổ chức một chiến dịch tái chế vào tuần trước. Chiến dịch đó đã thành công rực rỡ.`,
+          rule: `Mạo từ xác định <strong>The</strong>: Danh từ <em>campaign</em> đã được giới thiệu ở câu thứ nhất (<em>a recycling campaign</em>). Khi được nhắc lại ở câu thứ hai, nó đã trở thành đối tượng xác định mà cả người nói và người nghe đều biết → dùng <strong>The</strong>.`,
+          distractors: [
+            `<strong>B. A / C. An:</strong> chỉ dùng khi nhắc đến lần đầu tiên.`,
+            `<strong>D. Ø:</strong> sai vì <em>campaign</em> là danh từ đếm được số ít đã xác định.`
+          ],
+          tip: `Quy tắc kinh điển của mạo từ: Lần 1 dùng <em>a/an</em> → Lần 2 nhắc lại dùng <strong>The</strong>.`
+        }
+      },
+      {
+        id: 35,
+        code: `1205`,
+        qNum: `Question 12`,
+        topic: `1.6`,
+        type: `mcq`,
+        prompt: `The man ______ car is parked outside is my uncle.`,
+        options: { A: `whose`, B: `who`, C: `which`, D: `whom` },
+        answer: `A`,
+        ai: {
+          translation: `Người đàn ông có chiếc xe hơi đang đỗ ở bên ngoài là chú của tôi.`,
+          rule: `Đại từ quan hệ chỉ sở hữu: <strong>whose + Danh từ</strong> thay thế cho tính từ sở hữu (<em>his car</em>). Cụm <em>The man whose car...</em> = người đàn ông mà chiếc xe của ông ấy...`,
+          distractors: [
+            `<strong>B. who:</strong> làm chủ ngữ/tân ngữ chỉ người, sau <em>who</em> không có danh từ sở hữu đứng liền kề kiểu <em>who car</em>.`,
+            `<strong>C. which:</strong> thay thế cho vật hoặc cả mệnh đề.`,
+            `<strong>D. whom:</strong> làm tân ngữ chỉ người (+ S + V).`
+          ],
+          tip: `Công thức nhận diện nhanh: <em>Danh từ chỉ người/vật + <strong>whose</strong> + Danh từ + Động từ</em>.`
+        }
+      },
+      {
+        id: 36,
+        code: `1206`,
+        qNum: `Question 12`,
+        topic: `1.6`,
+        type: `mcq`,
+        prompt: `Many local residents switch to electric buses, ______ helps reduce air pollution in the city.`,
+        options: { A: `that`, B: `which`, C: `who`, D: `where` },
+        answer: `B`,
+        ai: {
+          translation: `Nhiều cư dân địa phương chuyển sang sử dụng xe buýt điện, điều này giúp giảm ô nhiễm không khí trong thành phố.`,
+          rule: `Mệnh đề quan hệ nối tiếp / không xác định (dùng dấu phẩy): Đại từ quan hệ <strong>which</strong> đứng sau dấu phẩy để thay thế cho <strong>toàn bộ mệnh đề đứng trước</strong> (việc người dân chuyển sang xe buýt điện) và làm chủ ngữ cho động từ <em>helps</em>.`,
+          distractors: [
+            `<strong>A. that:</strong> tuyệt đối <strong>không</strong> dùng <em>that</em> sau dấu phẩy trong mệnh đề quan hệ không xác định.`,
+            `<strong>C. who:</strong> chỉ người.`,
+            `<strong>D. where:</strong> trạng từ quan hệ chỉ nơi chốn (sau <em>where</em> phải có S + V, không đi liền với động từ <em>helps</em>).`
+          ],
+          tip: `Quy tắc vàng trong Unit 3 (Green Living): Thấy dấu phẩy + chỗ trống + động từ số ít (<em>, ______ helps/makes/causes...</em>) → 100% chọn <strong>which</strong>!`
+        }
+      },
+
+      // --- DẠNG 2: SẮP XẾP HỘI THOẠI (EXCHANGE ARRANGEMENT) ---
+      {
+        id: 37,
+        code: `1201`,
+        qNum: `Question 15`,
+        topic: `D2`,
+        type: `dialogue`,
+        instruction: `Mark the letter A, B, C, or D to indicate the correct arrangement of the utterances to make a meaningful exchange.`,
+        lines: [
+          { key: `a`, text: `That’s great! Do you have to work on weekdays?` },
+          { key: `b`, text: `I’ve just been recruited as a teaching assistant at an English centre.` },
+          { key: `c`, text: `No, I only work on Saturday and Sunday mornings, so it doesn’t affect my studies.` }
+        ],
+        options: { A: `a – b – c`, B: `b – c – a`, C: `b – a – c`, D: `c – a – b` },
+        answer: `C`,
+        ai: {
+          translation: `b. Mình vừa được tuyển làm trợ giảng tại một trung tâm tiếng Anh. → a. Tuyệt quá! Cậu có phải làm việc vào các ngày trong tuần không? → c. Không, mình chỉ làm vào sáng thứ Bảy và Chủ nhật thôi, nên không ảnh hưởng đến việc học.`,
+          rule: `Logic mở – hỏi – đáp: Câu <strong>b</strong> đưa ra thông tin mở đầu (vừa được nhận việc). Câu <strong>a</strong> phản hồi khen ngợi (<em>That's great!</em>) và đặt câu hỏi Yes/No (<em>Do you have to...?</em>). Câu <strong>c</strong> bắt đầu bằng <em>No</em> để trả lời trực tiếp cho câu hỏi ở <strong>a</strong>.`,
+          distractors: [
+            `<strong>A. a – b – c:</strong> Không thể mở đầu bằng <em>That's great!</em> khi chưa có thông tin nào được nói trước.`,
+            `<strong>B. b – c – a:</strong> Câu <em>c</em> ("No,...") không thể đứng trước câu hỏi <em>a</em>.`,
+            `<strong>D. c – a – b:</strong> Sai trình tự câu trả lời đứng trước câu hỏi.`
+          ],
+          tip: `Mẹo làm bài sắp xếp hội thoại 3 câu: Tìm cặp <strong>Câu hỏi (a) → Câu trả lời có Yes/No (c)</strong> để ghép thành cụm <em>a – c</em> trước!`
+        }
+      },
+      {
+        id: 38,
+        code: `1202`,
+        qNum: `Question 15`,
+        topic: `D2`,
+        type: `dialogue`,
+        instruction: `Mark the letter A, B, C, or D to indicate the correct arrangement of the utterances to make a meaningful exchange.`,
+        lines: [
+          { key: `a`, text: `Why do you want to work as a graphic designer?` },
+          { key: `b`, text: `Because I’m creative and I love designing posters and websites.` },
+          { key: `c`, text: `Have you decided which career path to follow after graduation?` }
+        ],
+        options: { A: `c – a – b`, B: `a – b – c`, C: `c – b – a`, D: `b – a – c` },
+        answer: `A`,
+        ai: {
+          translation: `c. Cậu đã quyết định sẽ theo con đường sự nghiệp nào sau khi tốt nghiệp chưa? → a. Tại sao cậu lại muốn làm thiết kế đồ họa? → b. Vì mình có tính sáng tạo và thích thiết kế áp phích, trang web.`,
+          rule: `Logic từ khái quát đến cụ thể: Câu <strong>c</strong> hỏi chung về định hướng nghề nghiệp mở đầu cuộc trò chuyện. Tiếp theo, cặp <strong>a – b</strong> bắt buộc đi liền nhau vì câu <strong>a</strong> hỏi <em>Why...?</em> và câu <strong>b</strong> đáp lại bằng <em>Because...</em>.`,
+          distractors: [
+            `<strong>B. a – b – c:</strong> Đặt câu hỏi khái quát <em>c</em> xuống cuối bị cụt ý, không tự nhiên.`,
+            `<strong>C. c – b – a:</strong> Không thể trả lời <em>Because...</em> trước khi có câu hỏi <em>Why...?</em>.`,
+            `<strong>D. b – a – c:</strong> Sai trật tự hỏi – đáp.`
+          ],
+          tip: `Thấy <em>Why...?</em> và <em>Because...</em> → khóa chặt cặp <strong>a – b</strong>, sau đó xác định câu dẫn <strong>c</strong> đứng đầu.`
+        }
+      },
+      {
+        id: 39,
+        code: `1203`,
+        qNum: `Question 15`,
+        topic: `D2`,
+        type: `dialogue`,
+        instruction: `Mark the letter A, B, C, or D to indicate the correct arrangement of the utterances to make a meaningful exchange.`,
+        lines: [
+          { key: `a`, text: `I think it’s traffic congestion. There are too many private vehicles on the streets.` },
+          { key: `b`, text: `What do you think is the biggest problem in our city right now?` },
+          { key: `c`, text: `You’re right. We really need a better public bus and metro system.` }
+        ],
+        options: { A: `b – a – c`, B: `a – b – c`, C: `b – c – a`, D: `c – a – b` },
+        answer: `A`,
+        ai: {
+          translation: `b. Theo bạn vấn đề lớn nhất ở thành phố chúng ta hiện nay là gì? → a. Mình nghĩ đó là ùn tắc giao thông. Có quá nhiều phương tiện cá nhân trên đường. → c. Bạn nói đúng đấy. Chúng ta thực sự cần hệ thống xe buýt công cộng và tàu điện ngầm tốt hơn.`,
+          rule: `Logic Hỏi quan điểm → Nêu quan điểm → Đồng tình: <strong>b</strong> đặt câu hỏi (<em>What do you think...?</em>), <strong>a</strong> trả lời nêu ý kiến (<em>I think it's...</em>), và <strong>c</strong> đồng tình (<em>You're right</em>) đồng thời đề xuất giải pháp.`,
+          distractors: [
+            `<strong>B. a – b – c:</strong> Không thể dùng đại từ thay thế <em>it's traffic congestion</em> ở đầu khi chưa có câu hỏi về "vấn đề" trước đó.`,
+            `<strong>C. b – c – a:</strong> Câu <em>c</em> ("Bạn nói đúng") không thể trả lời ngay sau câu hỏi <em>b</em>.`,
+            `<strong>D. c – a – b:</strong> Sai hoàn toàn trình tự hội thoại.`
+          ],
+          tip: `Các cụm tín hiệu: <em>What do you think...?</em> (mở) → <em>I think...</em> (giữa) → <em>You're right</em> (đáp/kết).`
+        }
+      },
+      {
+        id: 40,
+        code: `1204`,
+        qNum: `Question 15`,
+        topic: `D2`,
+        type: `dialogue`,
+        instruction: `Mark the letter A, B, C, or D to indicate the correct arrangement of the utterances to make a meaningful exchange.`,
+        lines: [
+          { key: `a`, text: `Tom: Good morning, Alice! Did you sleep well?` },
+          { key: `b`, text: `Alice: Yes, thank you. How about you?` },
+          { key: `c`, text: `Alice: Good morning, Tom!` }
+        ],
+        options: { A: `a – b – c`, B: `c – b – a`, C: `b – c – a`, D: `c – a – b` },
+        answer: `D`,
+        ai: {
+          translation: `c. Alice: Chào buổi sáng, Tom! → a. Tom: Chào buổi sáng, Alice! Cậu ngủ ngon chứ? → b. Alice: Ừ, cảm ơn cậu. Còn cậu thì sao?`,
+          rule: `Logic chào hỏi xã giao: <strong>c</strong> Alice mở lời chào Tom trước; <strong>a</strong> Tom chào lại và hỏi thăm giấc ngủ (<em>Did you sleep well?</em>); <strong>b</strong> Alice trả lời câu hỏi Yes/No (<em>Yes, thank you</em>) và hỏi ngược lại.`,
+          distractors: [
+            `<strong>A. a – b – c:</strong> Nếu Tom đã hỏi và Alice đã trả lời xong ở <em>b</em> thì câu chào lại <em>c</em> ở cuối trở nên vô lý.`,
+            `<strong>B. c – b – a / C. b – c – a:</strong> Cả hai đều đặt <em>b</em> (câu trả lời <em>Yes, thank you</em>) trước câu hỏi <em>a</em>.`
+          ],
+          tip: `Luôn kiểm tra cặp hỏi – đáp trực tiếp: <em>Did you sleep well? (a)</em> phải đi ngay trước <em>Yes, thank you (b)</em>.`
+        }
+      },
+      {
+        id: 41,
+        code: `1204`,
+        qNum: `Question 16`,
+        topic: `D2`,
+        type: `dialogue`,
+        instruction: `Mark the letter A, B, C, or D to indicate the correct arrangement of the utterances to make a meaningful exchange.`,
+        lines: [
+          { key: `a`, text: `Emma: Hey, Jack! I haven’t seen you in ages.` },
+          { key: `b`, text: `Emma: That’s fantastic! I need to get back to the gym, too.` },
+          { key: `c`, text: `Jack: Hi, Emma! Yeah, I’ve been busy with work, but I’ve also started going to the gym regularly.` }
+        ],
+        options: { A: `a-c-b`, B: `c-a-b`, C: `a-b-c`, D: `b-c-a` },
+        answer: `A`,
+        ai: {
+          translation: `a. Emma: Này Jack! Lâu lắm rồi không gặp cậu. → c. Jack: Chào Emma! Ừ, dạo này mình bận việc, nhưng mình cũng bắt đầu đi tập gym đều đặn rồi. → b. Emma: Tuyệt quá! Mình cũng cần quay lại phòng tập thôi.`,
+          rule: `Logic chào hỏi & tiếp nối chủ đề: <strong>a</strong> Emma chào và nhắc lâu không gặp → <strong>c</strong> Jack chào lại, giải thích lý do (bận việc) và nhắc tới việc đi tập gym → <strong>b</strong> Emma khen và nối tiếp chữ <em>too</em> (<em>get back to the gym, too</em>).`,
+          distractors: [
+            `<strong>B. c-a-b:</strong> Jack không thể nói <em>Yeah, I've been busy...</em> trước khi Emma nói lâu không gặp.`,
+            `<strong>C. a-b-c / D. b-c-a:</strong> Câu <em>b</em> nhắc đến <em>the gym, too</em> nên không thể xuất hiện trước khi Jack nhắc đến <em>the gym</em> ở <em>c</em>.`
+          ],
+          tip: `Chú ý từ khóa liên kết <em>the gym, too</em> ở câu <strong>b</strong> — nó bắt buộc đứng sau câu đã giới thiệu <em>going to the gym</em> (câu <strong>c</strong>).`
+        }
+      },
+      {
+        id: 42,
+        code: `1205`,
+        qNum: `Question 15`,
+        topic: `D2`,
+        type: `dialogue`,
+        instruction: `Mark the letter A, B, C, or D to indicate the correct arrangement of the utterances to make a meaningful exchange.`,
+        lines: [
+          { key: `a`, text: `I want to be a tour guide.` },
+          { key: `b`, text: `What job do you want to do in the future?` },
+          { key: `c`, text: `That sounds fun! You can visit many places.` }
+        ],
+        options: { A: `a – b – c`, B: `b – a – c`, C: `b – c – a`, D: `c – b – a` },
+        answer: `B`,
+        ai: {
+          translation: `b. Bạn muốn làm công việc gì trong tương lai? → a. Mình muốn trở thành hướng dẫn viên du lịch. → c. Nghe thú vị đấy! Bạn có thể đi thăm nhiều nơi.`,
+          rule: `Logic Hỏi – Đáp – Phản hồi: <strong>b</strong> đặt câu hỏi nghề nghiệp tương lai → <strong>a</strong> trả lời nghề nghiệp mong muốn → <strong>c</strong> bình luận tích cực về nghề vừa nêu (<em>That sounds fun!</em>).`,
+          distractors: [
+            `<strong>A. a – b – c:</strong> Câu trả lời đứng trước câu hỏi.`,
+            `<strong>C. b – c – a:</strong> Không thể khen <em>That sounds fun!</em> trước khi biết nghề gì.`,
+            `<strong>D. c – b – a:</strong> Lộn trật tự toàn bộ.`
+          ],
+          tip: `Đại từ <em>That</em> trong <em>That sounds fun!</em> luôn thay thế cho một ý kiến/lựa chọn đã được nêu ngay trước đó.`
+        }
+      },
+      {
+        id: 43,
+        code: `1206`,
+        qNum: `Question 15`,
+        topic: `D2`,
+        type: `dialogue`,
+        instruction: `Mark the letter A, B, C, or D to indicate the correct arrangement of the utterances to make a meaningful exchange.`,
+        lines: [
+          { key: `a`, text: `That sounds interesting! What skills do you need for that position?` },
+          { key: `b`, text: `I'm preparing a CV to apply for a part-time job as a tour guide.` },
+          { key: `c`, text: `I need to communicate well and have a thorough knowledge of local history.` }
+        ],
+        options: { A: `a – b – c`, B: `b – a – c`, C: `b – c – a`, D: `c – a – b` },
+        answer: `B`,
+        ai: {
+          translation: `b. Mình đang chuẩn bị CV để ứng tuyển công việc bán thời gian làm hướng dẫn viên du lịch. → a. Nghe hay đấy! Bạn cần những kỹ năng gì cho vị trí đó? → c. Mình cần giao tiếp tốt và có kiến thức sâu rộng về lịch sử địa phương.`,
+          rule: `Logic Giới thiệu → Hỏi chi tiết → Trả lời: <strong>b</strong> nêu thông tin vị trí ứng tuyển; <strong>a</strong> dùng <em>that position</em> để quy chiếu về vị trí đó và hỏi kỹ năng; <strong>c</strong> liệt kê các kỹ năng cần có (<em>I need to...</em>).`,
+          distractors: [
+            `<strong>A. a – b – c:</strong> Không thể mở đầu bằng <em>that position</em> khi chưa rõ vị trí nào.`,
+            `<strong>C. b – c – a:</strong> Câu trả lời kỹ năng <em>c</em> bị đặt trước câu hỏi <em>a</em>.`,
+            `<strong>D. c – a – b:</strong> Sai hoàn toàn trình tự.`
+          ],
+          tip: `Cụm quy chiếu <em>that position</em> (vị trí đó) ở câu <strong>a</strong> chỉ trực tiếp về <em>a part-time job as a tour guide</em> ở câu <strong>b</strong>.`
+        }
+      },
+
+      // --- DẠNG 3: CHỌN CÂU ĐỒNG NGHĨA (SENTENCE TRANSFORMATION) ---
+      {
+        id: 44,
+        code: `1201`,
+        qNum: `Question 16`,
+        topic: `D3`,
+        type: `transform`,
+        instruction: `Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the following one.`,
+        prompt: `Although the salary of a factory worker is not high, Mr Hung loves his job.`,
+        options: {
+          A: `The salary of a factory worker is not high, so Mr Hung loves his job.`,
+          B: `Mr Hung loves his job because the salary of a factory worker is high.`,
+          C: `The salary of a factory worker is not high, but Mr Hung loves his job.`,
+          D: `If the salary of a factory worker is high, Mr Hung will love his job.`
+        },
+        answer: `C`,
+        ai: {
+          translation: `Mặc dù mức lương của công nhân nhà máy không cao, ông Hùng vẫn yêu thích công việc của mình.`,
+          rule: `Chuyển đổi câu nhượng bộ sang câu ghép tương phản: <strong>Although + Mệnh đề 1, Mệnh đề 2</strong> ↔ <strong>Mệnh đề 1, but + Mệnh đề 2</strong> (Mặc dù... nhưng...).`,
+          distractors: [
+            `<strong>A. ...so...:</strong> sai quan hệ logic (biến thành nguyên nhân – kết quả: lương thấp <em>nên</em> thích).`,
+            `<strong>B. ...because... high:</strong> sai cả quan hệ lẫn nội dung gốc (lương không cao chứ không phải cao).`,
+            `<strong>D. If...:</strong> sai ngữ nghĩa khi biến sự thật hiện tại thành câu điều kiện giả định.`
+          ],
+          tip: `Lưu ý quy tắc tiếng Anh: Tuyệt đối không dùng cả <em>Although</em> và <em>but</em> trong cùng một câu, nhưng có thể thay thế <em>Although</em> bằng <em>but</em> ở giữa hai mệnh đề.`
+        }
+      },
+      {
+        id: 45,
+        code: `1202`,
+        qNum: `Question 16`,
+        topic: `D3`,
+        type: `transform`,
+        instruction: `Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the following one.`,
+        prompt: `The city has built more cycle lanes, so fewer people use motorbikes for short trips.`,
+        options: {
+          A: `Because the city has built more cycle lanes, fewer people use motorbikes for short trips.`,
+          B: `Although the city has built more cycle lanes, more people use motorbikes for short trips.`,
+          C: `Fewer people use motorbikes for short trips, so the city has built more cycle lanes.`,
+          D: `Unless the city builds more cycle lanes, fewer people will use motorbikes.`
+        },
+        answer: `A`,
+        ai: {
+          translation: `Thành phố đã xây thêm nhiều làn đường dành cho xe đạp, vì vậy ít người sử dụng xe máy cho các chuyến đi ngắn hơn.`,
+          rule: `Chuyển đổi Nguyên nhân – Kết quả: <strong>[Nguyên nhân], so [Kết quả]</strong> ↔ <strong>Because [Nguyên nhân], [Kết quả]</strong>.`,
+          distractors: [
+            `<strong>B:</strong> dùng <em>Although</em> (ngược nghĩa) và đổi <em>fewer</em> thành <em>more</em> (sai sự thật).`,
+            `<strong>C:</strong> đảo ngược quan hệ nhân – quả (ít người đi xe máy nên thành phố mới xây làn xe đạp là sai).`,
+            `<strong>D:</strong> dùng <em>Unless</em> (Nếu không... thì ít người đi xe máy) bị sai hoàn toàn logic.`
+          ],
+          tip: `Cặp chuyển đổi chuẩn xác: <em>Mệnh đề A, <strong>so</strong> Mệnh đề B</em> = <em><strong>Because</strong> Mệnh đề A, Mệnh đề B</em>.`
+        }
+      },
+      {
+        id: 46,
+        code: `1203`,
+        qNum: `Question 16`,
+        topic: `D3`,
+        type: `transform`,
+        instruction: `Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the following one.`,
+        prompt: `Some office workers earn high salaries, while factory workers often get lower pay.`,
+        options: {
+          A: `Some office workers earn high salaries because factory workers get lower pay.`,
+          B: `Some office workers earn high salaries, whereas factory workers often get lower pay.`,
+          C: `Although office workers earn high salaries, factory workers get high pay too.`,
+          D: `Some office workers earn high salaries, so factory workers get lower pay.`
+        },
+        answer: `B`,
+        ai: {
+          translation: `Một số nhân viên văn phòng kiếm được mức lương cao, trong khi công nhân nhà máy thường nhận mức lương thấp hơn.`,
+          rule: `Chuyển đổi câu đối chiếu tương phản: Liên từ <strong>while</strong> (trong khi — mang nghĩa đối lập giữa hai nhóm đối tượng) đồng nghĩa trực tiếp với <strong>whereas</strong>.`,
+          distractors: [
+            `<strong>A. because:</strong> sai vì biến sự đối lập thành quan hệ nguyên nhân.`,
+            `<strong>C. ...get high pay too:</strong> sai nội dung gốc (công nhân nhận lương thấp hơn chứ không phải lương cao).`,
+            `<strong>D. so:</strong> sai vì biến sự đối lập thành quan hệ kết quả.`
+          ],
+          tip: `Trong SGK Tiếng Anh 12 Global Success, <strong>while</strong> và <strong>whereas</strong> là cặp liên từ tương đương dùng để so sánh sự khác biệt giữa hai vế.`
+        }
+      },
+      {
+        id: 47,
+        code: `1205`,
+        qNum: `Question 16`,
+        topic: `D3`,
+        type: `transform`,
+        instruction: `Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the following one.`,
+        prompt: `When you practice more, you speak English better.`,
+        options: {
+          A: `The more you practice, the better you speak English.`,
+          B: `The most you practice, the best you speak English.`,
+          C: `More you practice, better you speak English.`,
+          D: `The more you practice, the gooder you speak English.`
+        },
+        answer: `A`,
+        ai: {
+          translation: `Khi bạn luyện tập càng nhiều, bạn nói tiếng Anh càng tốt hơn.`,
+          rule: `Viết lại câu với <strong>So sánh kép</strong>: <em>When you practice more</em> → <strong>The more you practice</strong>; <em>you speak English better</em> → <strong>the better you speak English</strong>.`,
+          distractors: [
+            `<strong>B:</strong> dùng sai so sánh nhất (<em>the most / the best</em>).`,
+            `<strong>C:</strong> thiếu mạo từ <em>The</em> bắt buộc ở đầu cả hai vế.`,
+            `<strong>D:</strong> sai ngữ pháp nặng vì dùng <em>gooder</em> (so sánh hơn của <em>good/well</em> là <em>better</em>).`
+          ],
+          tip: `Luôn đưa phần so sánh hơn lên đầu mỗi vế sau chữ <strong>The</strong>: <em>The more + S + V, the better + S + V</em>.`
+        }
+      },
+      {
+        id: 48,
+        code: `1206`,
+        qNum: `Question 16`,
+        topic: `D3`,
+        type: `transform`,
+        instruction: `Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the following one.`,
+        prompt: `The city must improve public transport, but it need not raise bus fares.`,
+        options: {
+          A: `Public transport must improve, and bus fares must be raised.`,
+          B: `Public transport must be improved, but bus fares need not be raised.`,
+          C: `Public transport may be improved, but bus fares must not be raised.`,
+          D: `Public transport need not be improved, but bus fares must be raised.`
+        },
+        answer: `B`,
+        ai: {
+          translation: `Thành phố phải cải thiện giao thông công cộng, nhưng không cần phải tăng giá vé xe buýt.`,
+          rule: `Chuyển câu Chủ động sang Bị động với Động từ khuyết thiếu (<strong>Modal + be + V3/ed</strong>):
+          <br>• Vế 1: <em>must improve public transport</em> → <strong>Public transport must be improved</strong>.
+          <br>• Vế 2: <em>need not raise bus fares</em> → <strong>bus fares need not be raised</strong>.`,
+          distractors: [
+            `<strong>A:</strong> sai nghĩa vế sau (biến "không cần tăng" thành "phải tăng") và vế đầu thiếu <em>be</em> bị động.`,
+            `<strong>C:</strong> làm sai lệch mức độ động từ khuyết thiếu (<em>must</em> → <em>may</em>; <em>need not</em> = không cần → <em>must not</em> = cấm).`,
+            `<strong>D:</strong> đảo ngược hoàn toàn ý nghĩa hai vế.`
+          ],
+          tip: `Phân biệt kỹ sắc thái khi chuyển đổi: <em>need not</em> (không cần thiết) ≠ <em>must not</em> (không được phép/cấm).`
+        }
+      }
+    ];
+
+    // App State
+    let appState = {
+      answers: {},       // { [questionId]: 'A' | 'B' | 'C' | 'D' }
+      bookmarks: [],     // [questionId, ...]
+      mode: 'practice',  // 'practice' | 'exam'
+      examSubmitted: false,
+      viewType: 'focus', // 'focus' | 'list'
+      showAllAI: false,
+      filters: {
+        topic: 'all',
+        code: 'all',
+        status: 'all'
+      },
+      currentIndex: 0
+    };
+
+    let noticeTimeoutId = null;
+
+    function getFilteredQuestions() {
+      return QUESTIONS.filter(function(q) {
+        if (appState.filters.topic !== 'all') {
+          if (appState.filters.topic === 'D1') {
+            if (q.topic === 'D2' || q.topic === 'D3') return false;
+          } else if (q.topic !== appState.filters.topic) {
+            return false;
+          }
+        }
+        if (appState.filters.code !== 'all' && q.code !== appState.filters.code) {
+          return false;
+        }
+        const userAns = appState.answers[String(q.id)];
+        if (appState.filters.status === 'unanswered' && userAns) return false;
+        if (appState.filters.status === 'wrong') {
+          if (!userAns || userAns === q.answer) return false;
+        }
+        if (appState.filters.status === 'bookmarked') {
+          if (appState.bookmarks.indexOf(q.id) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    function getTopicName(topicId) {
+      for (let i = 0; i < TOPICS.length; i++) {
+        if (TOPICS[i].id === topicId) return TOPICS[i].name;
+      }
+      return topicId;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors in non-hosted previews
+      }
+    }
+
+    function showNotice(text) {
+      const el = document.getElementById('toolbar-notice');
+      if (!el) return;
+      el.textContent = text;
+      if (noticeTimeoutId) clearTimeout(noticeTimeoutId);
+      noticeTimeoutId = setTimeout(function() {
+        const target = document.getElementById('toolbar-notice');
+        if (target) target.textContent = '';
+      }, 3000);
+    }
+
+    function shouldShowResult(qId) {
+      if (appState.showAllAI) return true;
+      const hasAnswer = Boolean(appState.answers[String(qId)]);
+      if (appState.mode === 'practice') return hasAnswer;
+      return appState.examSubmitted;
+    }
+
+    function selectOption(qId, letter) {
+      if (appState.mode === 'exam' && appState.examSubmitted) return;
+      appState.answers[String(qId)] = letter;
+      persistState();
+      renderAll();
+    }
+
+    function toggleBookmark(qId) {
+      const idx = appState.bookmarks.indexOf(qId);
+      if (idx === -1) {
+        appState.bookmarks.push(qId);
+        showNotice(`Đã đánh dấu câu #${qId}`);
+      } else {
+        appState.bookmarks.splice(idx, 1);
+        showNotice(`Đã bỏ đánh dấu câu #${qId}`);
+      }
+      persistState();
+      renderAll();
+    }
+
+    function setStudyMode(mode) {
+      appState.mode = mode;
+      if (mode === 'practice') {
+        appState.examSubmitted = false;
+      }
+      persistState();
+      renderAll();
+    }
+
+    function submitExam() {
+      appState.examSubmitted = true;
+      appState.showAllAI = false;
+      persistState();
+      renderAll();
+      showNotice(`Đã chấm điểm bài thi thử!`);
+    }
+
+    function reopenExam() {
+      appState.examSubmitted = false;
+      persistState();
+      renderAll();
+    }
+
+    function setViewType(viewType) {
+      appState.viewType = viewType;
+      persistState();
+      renderAll();
+    }
+
+    function toggleRevealAllAI() {
+      appState.showAllAI = !appState.showAllAI;
+      persistState();
+      renderAll();
+    }
+
+    function applyFilters() {
+      const topicEl = document.getElementById('filter-topic');
+      const codeEl = document.getElementById('filter-code');
+      const statusEl = document.getElementById('filter-status');
+      appState.filters.topic = topicEl ? topicEl.value : 'all';
+      appState.filters.code = codeEl ? codeEl.value : 'all';
+      appState.filters.status = statusEl ? statusEl.value : 'all';
+      appState.currentIndex = 0;
+      persistState();
+      renderAll();
+    }
+
+    function filterByTopicShortcut(topicId) {
+      const topicEl = document.getElementById('filter-topic');
+      if (topicEl) topicEl.value = topicId;
+      appState.filters.topic = topicId;
+      appState.currentIndex = 0;
+      persistState();
+      renderAll();
+    }
+
+    function resetFiltersOnly() {
+      const topicEl = document.getElementById('filter-topic');
+      const codeEl = document.getElementById('filter-code');
+      const statusEl = document.getElementById('filter-status');
+      if (topicEl) topicEl.value = 'all';
+      if (codeEl) codeEl.value = 'all';
+      if (statusEl) statusEl.value = 'all';
+      appState.filters = { topic: 'all', code: 'all', status: 'all' };
+      appState.currentIndex = 0;
+      persistState();
+      renderAll();
+    }
+
+    function goToQuestionIndex(idx) {
+      const list = getFilteredQuestions();
+      if (list.length === 0) return;
+      if (idx < 0) idx = 0;
+      if (idx >= list.length) idx = list.length - 1;
+      appState.currentIndex = idx;
+      persistState();
+      renderAll();
+      if (appState.viewType === 'list') {
+        const card = document.getElementById(`q-card-${list[idx].id}`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function stepQuestion(delta) {
+      goToQuestionIndex(appState.currentIndex + delta);
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.remove('btn-danger-outline');
+        btn.classList.add('btn-danger-armed');
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true" width="16" height="16"></i><span>Nhấn lần nữa để xóa</span>`;
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(function() {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            btn.classList.add('btn-danger-outline');
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i><span>Làm lại từ đầu</span>`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.classList.add('btn-danger-outline');
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i><span>Làm lại từ đầu</span>`;
+      appState.answers = {};
+      appState.bookmarks = [];
+      appState.examSubmitted = false;
+      appState.showAllAI = false;
+      appState.currentIndex = 0;
+      persistState();
+      renderAll();
+      showNotice(`Đã đặt lại toàn bộ câu trả lời!`);
+    }
+
+    function exportProgressCSV() {
+      const headers = [`STT`, `MaDe`, `Cau`, `ChuyenDe`, `DapAnChon`, `DapAnDung`, `KetQua`, `DanhDau`];
+      const rows = [headers.join(`,`)];
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const chosen = appState.answers[String(q.id)] || ``;
+        const result = !chosen ? `ChuaLam` : (chosen === q.answer ? `Dung` : `Sai`);
+        const mark = appState.bookmarks.indexOf(q.id) !== -1 ? `Co` : `Khong`;
+        const topicSafe = `"${getTopicName(q.topic)}"`;
+        rows.push([q.id, q.code, q.qNum, topicSafe, chosen, q.answer, result, mark].join(`,`));
+      }
+      const csvContent = `\uFEFF` + rows.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'ket_qua_tieng_anh_12_hk1.csv'
+        });
+        showNotice(`Đang tải file kết quả CSV…`);
+      } else {
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ket_qua_tieng_anh_12_hk1.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showNotice(`Đã xuất file kết quả CSV!`);
+      }
+    }
+
+    function formatPromptHTML(q, showResult) {
+      const userAns = appState.answers[String(q.id)];
+      if (q.type === 'mcq') {
+        let blankHtml = `<span class="q-blank">______</span>`;
+        if (showResult) {
+          const isRight = userAns === q.answer;
+          const cls = userAns ? (isRight ? `q-blank q-blank--filled-correct` : `q-blank q-blank--filled-wrong`) : `q-blank q-blank--filled-correct`;
+          blankHtml = `<span class="${cls}">${q.options[q.answer]}</span>`;
+        } else if (userAns) {
+          blankHtml = `<span class="q-blank">${q.options[userAns]}</span>`;
+        }
+        const safePrompt = q.prompt.replace(/_{3,}/, blankHtml);
+        return `<p class="q-prompt">${safePrompt}</p>`;
+      }
+
+      if (q.type === 'dialogue') {
+        let linesHtml = ``;
+        for (let i = 0; i < q.lines.length; i++) {
+          linesHtml += `<div class="q-dialogue-line"><span class="q-dialogue-key">${q.lines[i].key}.</span><span>${q.lines[i].text}</span></div>`;
+        }
+        return `<p class="q-instruction">${q.instruction}</p><div class="q-dialogue-box">${linesHtml}</div>`;
+      }
+
+      if (q.type === 'transform') {
+        return `<p class="q-instruction">${q.instruction}</p><div class="q-original-sentence">${q.prompt}</div>`;
+      }
+      return ``;
+    }
+
+    function renderQuestionCard(q, displayPos, totalInFilter) {
+      const userAns = appState.answers[String(q.id)];
+      const showResult = shouldShowResult(q.id);
+      const isBookmarked = appState.bookmarks.indexOf(q.id) !== -1;
+      const letters = [`A`, `B`, `C`, `D`];
+
+      let optionsHtml = ``;
+      for (let i = 0; i < letters.length; i++) {
+        const L = letters[i];
+        let btnCls = `option-btn`;
+        let statusIcon = ``;
+
+        if (showResult) {
+          if (L === q.answer) {
+            btnCls += ` is-correct`;
+            statusIcon = `<span class="option-status-icon"><i data-lucide="check-circle-2" aria-hidden="true" width="18" height="18"></i></span>`;
+          } else if (userAns === L && userAns !== q.answer) {
+            btnCls += ` is-wrong`;
+            statusIcon = `<span class="option-status-icon"><i data-lucide="x-circle" aria-hidden="true" width="18" height="18"></i></span>`;
+          }
+        } else if (userAns === L) {
+          btnCls += ` is-selected`;
+        }
+
+        const isDisabled = (appState.mode === 'exam' && appState.examSubmitted) ? `disabled` : ``;
+        optionsHtml += `
+          <button type="button" class="${btnCls}" ${isDisabled} onclick="selectOption(${q.id}, '${L}')">
+            <span class="option-letter">${L}</span>
+            <span class="option-text">${q.options[L]}</span>
+            ${statusIcon}
+          </button>
+        `;
+      }
+
+      let aiPanelHtml = ``;
+      if (showResult) {
+        let verdictHtml = ``;
+        if (userAns === q.answer) {
+          verdictHtml = `<span class="ai-verdict ai-verdict--correct"><i data-lucide="check-circle-2" aria-hidden="true" width="16" height="16"></i>Chính xác — Đáp án ${q.answer}</span>`;
+        } else if (userAns) {
+          verdictHtml = `<span class="ai-verdict ai-verdict--wrong"><i data-lucide="alert-circle" aria-hidden="true" width="16" height="16"></i>Bạn chọn ${userAns} · Đáp án đúng: ${q.answer}</span>`;
+        } else {
+          verdictHtml = `<span class="ai-verdict ai-verdict--neutral"><i data-lucide="book-open" aria-hidden="true" width="16" height="16"></i>Đáp án chuẩn: ${q.answer}</span>`;
+        }
+
+        let distractorsHtml = ``;
+        for (let j = 0; j < q.ai.distractors.length; j++) {
+          distractorsHtml += `<li>${q.ai.distractors[j]}</li>`;
+        }
+
+        aiPanelHtml = `
+          <div class="ai-panel" aria-label="Giải thích từ A.I">
+            <div class="ai-panel-header">
+              <span class="ai-badge"><i data-lucide="sparkles" aria-hidden="true" width="13" height="13"></i>Giải thích từ A.I</span>
+              ${verdictHtml}
+            </div>
+            <div class="ai-grid">
+              <div class="ai-block">
+                <div class="ai-block-title">Dịch nghĩa câu hoàn chỉnh</div>
+                <p>${q.ai.translation}</p>
+              </div>
+              <div class="ai-block">
+                <div class="ai-block-title">Phân tích ngữ pháp &amp; từ vựng trọng tâm</div>
+                <p>${q.ai.rule}</p>
+              </div>
+              <div class="ai-block">
+                <div class="ai-block-title">Loại trừ phương án nhiễu</div>
+                <ul class="ai-distractors">${distractorsHtml}</ul>
+              </div>
+              <div class="ai-tip">
+                <strong>Mẹo ghi nhớ:</strong> ${q.ai.tip}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const paddedNum = q.id < 10 ? `0${q.id}` : `${q.id}`;
+      const bookmarkCls = isBookmarked ? `btn-bookmark is-bookmarked` : `btn-bookmark`;
+      const bookmarkText = isBookmarked ? `Đã lưu` : `Đánh dấu`;
+
+      return `
+        <div class="question-wrapper" id="q-card-${q.id}">
+          <article class="question-card">
+            <div class="q-header">
+              <div class="q-meta-tags">
+                <span class="q-index-badge">Câu ${paddedNum}</span>
+                <span class="tag-code">Mã đề ${q.code} · ${q.qNum}</span>
+                <span class="tag-topic">${getTopicName(q.topic)}</span>
+              </div>
+              <button type="button" class="${bookmarkCls}" onclick="toggleBookmark(${q.id})" aria-pressed="${isBookmarked}">
+                <i data-lucide="bookmark" aria-hidden="true" width="15" height="15"></i>
+                <span>${bookmarkText}</span>
+              </button>
+            </div>
+
+            ${formatPromptHTML(q, showResult)}
+
+            <div class="options-grid" role="group" aria-label="Các phương án lựa chọn">
+              ${optionsHtml}
+            </div>
+
+            ${aiPanelHtml}
+          </article>
+        </div>
+      `;
+    }
+
+    function renderKPIs() {
+      const total = QUESTIONS.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      for (let i = 0; i < total; i++) {
+        const q = QUESTIONS[i];
+        const ans = appState.answers[String(q.id)];
+        if (ans) {
+          answered++;
+          if (ans === q.answer) correct++;
+          else wrong++;
+        }
+      }
+
+      const progressPct = Math.round((answered / total) * 100);
+      const progValEl = document.getElementById('kpi-progress-val');
+      const progSubEl = document.getElementById('kpi-progress-sub');
+      const progBarEl = document.getElementById('kpi-progress-bar');
+      if (progValEl) progValEl.textContent = `${answered} / ${total}`;
+      if (progSubEl) progSubEl.textContent = answered === 0 ? `Chưa bắt đầu làm bài` : `Đã hoàn thành ${progressPct}% bộ câu hỏi`;
+      if (progBarEl) progBarEl.style.width = `${progressPct}%`;
+
+      const accValEl = document.getElementById('kpi-accuracy-val');
+      const accSubEl = document.getElementById('kpi-accuracy-sub');
+      const accBarEl = document.getElementById('kpi-accuracy-bar');
+
+      if (appState.mode === 'exam' && !appState.examSubmitted) {
+        if (accValEl) accValEl.textContent = `Đang thi`;
+        if (accSubEl) accSubEl.textContent = `Nộp bài để xem điểm & đáp án`;
+        if (accBarEl) accBarEl.style.width = `0%`;
+      } else if (answered === 0) {
+        if (accValEl) accValEl.textContent = `—`;
+        if (accSubEl) accSubEl.textContent = `0 đúng · 0 sai`;
+        if (accBarEl) accBarEl.style.width = `0%`;
+      } else {
+        const accPct = Math.round((correct / answered) * 100);
+        if (accValEl) accValEl.textContent = `${accPct}%`;
+        if (accSubEl) accSubEl.textContent = `${correct} đúng · ${wrong} sai`;
+        if (accBarEl) accBarEl.style.width = `${accPct}%`;
+      }
+
+      // Weakest topic calculation
+      const weakValEl = document.getElementById('kpi-weakest-val');
+      const weakSubEl = document.getElementById('kpi-weakest-sub');
+      let worstTopic = null;
+      let lowestRate = 101;
+      let worstWrongCount = 0;
+
+      for (let t = 0; t < TOPICS.length; t++) {
+        const top = TOPICS[t];
+        let tAnswered = 0;
+        let tCorrect = 0;
+        for (let k = 0; k < QUESTIONS.length; k++) {
+          if (QUESTIONS[k].topic === top.id) {
+            const uAns = appState.answers[String(QUESTIONS[k].id)];
+            if (uAns) {
+              tAnswered++;
+              if (uAns === QUESTIONS[k].answer) tCorrect++;
+            }
+          }
+        }
+        if (tAnswered > 0 && !(appState.mode === 'exam' && !appState.examSubmitted)) {
+          const rate = Math.round((tCorrect / tAnswered) * 100);
+          const wCount = tAnswered - tCorrect;
+          if (wCount > 0 && rate < lowestRate) {
+            lowestRate = rate;
+            worstTopic = top;
+            worstWrongCount = wCount;
+          }
+        }
+      }
+
+      if (appState.mode === 'exam' && !appState.examSubmitted) {
+        if (weakValEl) weakValEl.textContent = `Chờ nộp bài`;
+        if (weakSubEl) weakSubEl.textContent = `Phân tích điểm yếu mở sau khi chấm`;
+      } else if (worstTopic) {
+        if (weakValEl) weakValEl.textContent = worstTopic.name;
+        if (weakSubEl) weakSubEl.textContent = `Đúng ${lowestRate}% (sai ${worstWrongCount} câu) — nên ôn lại`;
+      } else if (answered > 0) {
+        if (weakValEl) weakValEl.textContent = `Rất vững vàng!`;
+        if (weakSubEl) weakSubEl.textContent = `Chưa có câu sai nào được ghi nhận`;
+      } else {
+        if (weakValEl) weakValEl.textContent = `Sẵn sàng luyện tập`;
+        if (weakSubEl) weakSubEl.textContent = `Hệ thống tự động phát hiện phần hay sai`;
+      }
+
+      // Mode buttons
+      const pBtn = document.getElementById('btn-mode-practice');
+      const eBtn = document.getElementById('btn-mode-exam');
+      const mDesc = document.getElementById('kpi-mode-desc');
+      if (pBtn && eBtn) {
+        pBtn.classList.toggle('is-active', appState.mode === 'practice');
+        eBtn.classList.toggle('is-active', appState.mode === 'exam');
+      }
+      if (mDesc) {
+        mDesc.textContent = appState.mode === 'practice'
+          ? `Chọn đáp án để xem giải thích A.I ngay`
+          : (appState.examSubmitted ? `Đã chấm điểm — xem lại giải thích A.I` : `Làm trọn bộ rồi bấm Nộp bài để chấm điểm`);
+      }
+    }
+
+    function renderExamBanner(filtered) {
+      const container = document.getElementById('exam-banner-container');
+      if (!container) return;
+      if (appState.mode !== 'exam') {
+        container.innerHTML = ``;
+        return;
+      }
+
+      let answeredInFilter = 0;
+      let correctInFilter = 0;
+      for (let i = 0; i < filtered.length; i++) {
+        const q = filtered[i];
+        const a = appState.answers[String(q.id)];
+        if (a) {
+          answeredInFilter++;
+          if (a === q.answer) correctInFilter++;
+        }
+      }
+
+      if (!appState.examSubmitted) {
+        container.innerHTML = `
+          <div class="exam-banner">
+            <div class="exam-banner-info">
+              <h2 class="exam-banner-title">Chế độ Thi thử đang bật</h2>
+              <span class="figure-sub">Đã chọn <strong>${answeredInFilter} / ${filtered.length}</strong> câu trong bộ lọc hiện tại. Đáp án và giải thích A.I sẽ ẩn đến khi bạn nộp bài.</span>
+            </div>
+            <button type="button" class="btn btn-gold" onclick="submitExam()">
+              <i data-lucide="send" aria-hidden="true" width="16" height="16"></i>
+              <span>Nộp bài &amp; Chấm điểm</span>
+            </button>
+          </div>
+        `;
+      } else {
+        const totalF = filtered.length || 1;
+        const score10 = ((correctInFilter / totalF) * 10).toFixed(2);
+        container.innerHTML = `
+          <div class="exam-banner">
+            <div class="exam-banner-info">
+              <h2 class="exam-banner-title">Kết quả Thi thử: ${score10} / 10 điểm</h2>
+              <span class="figure-sub">Bạn làm đúng <strong>${correctInFilter} / ${filtered.length}</strong> câu (${Math.round((correctInFilter / totalF) * 100)}%). Xem chi tiết phân tích A.I bên dưới từng câu.</span>
+            </div>
+            <div class="btn-group">
+              <span class="exam-score-pill">${correctInFilter}/${filtered.length} câu đúng</span>
+              <button type="button" class="btn btn-secondary" onclick="reopenExam()">
+                <i data-lucide="edit-3" aria-hidden="true" width="16" height="16"></i>
+                <span>Tiếp tục chỉnh bài</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderQuestions(filtered) {
+      const qContainer = document.getElementById('questions-container');
+      const navContainer = document.getElementById('focus-nav-container');
+      if (!qContainer || !navContainer) return;
+
+      if (filtered.length === 0) {
+        qContainer.innerHTML = `
+          <div class="empty-state">
+            <h3>Không có câu hỏi nào khớp bộ lọc</h3>
+            <p>Hiện chưa có câu nào phù hợp với tiêu chí bạn đang chọn (ví dụ: chưa có câu làm sai hoặc chưa đánh dấu sao).</p>
+            <button type="button" class="btn btn-primary" onclick="resetFiltersOnly()">Hiển thị lại tất cả 48 câu</button>
+          </div>
+        `;
+        navContainer.innerHTML = ``;
+        return;
+      }
+
+      if (appState.currentIndex >= filtered.length) {
+        appState.currentIndex = filtered.length - 1;
+      }
+      if (appState.currentIndex < 0) appState.currentIndex = 0;
+
+      if (appState.viewType === 'focus') {
+        const activeQ = filtered[appState.currentIndex];
+        qContainer.innerHTML = renderQuestionCard(activeQ, appState.currentIndex + 1, filtered.length);
+
+        const prevDisabled = appState.currentIndex === 0 ? `disabled` : ``;
+        const nextDisabled = appState.currentIndex === filtered.length - 1 ? `disabled` : ``;
+        navContainer.innerHTML = `
+          <div class="focus-nav">
+            <button type="button" class="btn btn-secondary" ${prevDisabled} onclick="stepQuestion(-1)">
+              <i data-lucide="arrow-left" aria-hidden="true" width="16" height="16"></i>
+              <span>Câu trước</span>
+            </button>
+            <div style="text-align: center;">
+              <div class="focus-nav-counter">Đang xem ${appState.currentIndex + 1} / ${filtered.length} (Câu #${activeQ.id})</div>
+              <div class="kbd-hint">Phím tắt: A/B/C/D chọn · ← / → chuyển câu</div>
+            </div>
+            <button type="button" class="btn btn-primary" ${nextDisabled} onclick="stepQuestion(1)">
+              <span>Câu tiếp theo</span>
+              <i data-lucide="arrow-right" aria-hidden="true" width="16" height="16"></i>
+            </button>
+          </div>
+        `;
+      } else {
+        let html = `<div style="display: flex; flex-direction: column; gap: var(--space-md);">`;
+        for (let i = 0; i < filtered.length; i++) {
+          html += renderQuestionCard(filtered[i], i + 1, filtered.length);
+        }
+        html += `</div>`;
+        qContainer.innerHTML = html;
+        navContainer.innerHTML = ``;
+      }
+    }
+
+    function renderSidebar(filtered) {
+      const matrixEl = document.getElementById('question-matrix');
+      const countLabel = document.getElementById('matrix-count-label');
+      if (countLabel) countLabel.textContent = `${filtered.length} câu`;
+
+      if (matrixEl) {
+        if (filtered.length === 0) {
+          matrixEl.innerHTML = `<span class="figure-sub" style="grid-column: 1 / -1;">Trống</span>`;
+        } else {
+          let mHtml = ``;
+          for (let i = 0; i < filtered.length; i++) {
+            const q = filtered[i];
+            const ans = appState.answers[String(q.id)];
+            const showResult = shouldShowResult(q.id);
+            const isBookmarked = appState.bookmarks.indexOf(q.id) !== -1;
+            let cls = `matrix-cell`;
+            if (appState.viewType === 'focus' && i === appState.currentIndex) cls += ` is-current`;
+            if (showResult && ans) {
+              cls += (ans === q.answer) ? ` is-correct` : ` is-wrong`;
+            } else if (ans) {
+              cls += ` is-selected`;
+            }
+            const dot = isBookmarked ? `<span class="matrix-bookmark-dot" aria-hidden="true"></span>` : ``;
+            const numLabel = q.id < 10 ? `0${q.id}` : `${q.id}`;
+            mHtml += `<button type="button" class="${cls}" onclick="goToQuestionIndex(${i})" title="Câu ${q.id} (Mã đề ${q.code})">${numLabel}${dot}</button>`;
+          }
+          matrixEl.innerHTML = mHtml;
+        }
+      }
+
+      const masteryEl = document.getElementById('topic-mastery-list');
+      if (masteryEl) {
+        let tHtml = ``;
+        const hideResults = (appState.mode === 'exam' && !appState.examSubmitted);
+        for (let t = 0; t < TOPICS.length; t++) {
+          const top = TOPICS[t];
+          let totalInTopic = 0;
+          let answeredInTopic = 0;
+          let correctInTopic = 0;
+          for (let k = 0; k < QUESTIONS.length; k++) {
+            if (QUESTIONS[k].topic === top.id) {
+              totalInTopic++;
+              const ans = appState.answers[String(QUESTIONS[k].id)];
+              if (ans) {
+                answeredInTopic++;
+                if (ans === QUESTIONS[k].answer) correctInTopic++;
+              }
+            }
+          }
+          let statText = `${answeredInTopic}/${totalInTopic} làm`;
+          let barPct = Math.round((answeredInTopic / totalInTopic) * 100);
+          let barCls = `progress-fill`;
+
+          if (!hideResults && answeredInTopic > 0) {
+            const acc = Math.round((correctInTopic / answeredInTopic) * 100);
+            statText = `${correctInTopic}/${answeredInTopic} đúng (${acc}%)`;
+            barPct = acc;
+            barCls = `progress-fill progress-fill--positive`;
+          }
+
+          tHtml += `
+            <div class="topic-item">
+              <div class="topic-item-top">
+                <button type="button" class="topic-name-btn" onclick="filterByTopicShortcut('${top.id}')">${top.name}</button>
+                <span class="topic-stat">${statText}</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="${barCls}" style="width: ${barPct}%;"></div>
+              </div>
+            </div>
+          `;
+        }
+        masteryEl.innerHTML = tHtml;
+      }
+    }
+
+    function syncControlsUI() {
+      const fTopic = document.getElementById('filter-topic');
+      const fCode = document.getElementById('filter-code');
+      const fStatus = document.getElementById('filter-status');
+      if (fTopic) fTopic.value = appState.filters.topic;
+      if (fCode) fCode.value = appState.filters.code;
+      if (fStatus) fStatus.value = appState.filters.status;
+
+      const vFocus = document.getElementById('btn-view-focus');
+      const vList = document.getElementById('btn-view-list');
+      if (vFocus && vList) {
+        vFocus.classList.toggle('is-active', appState.viewType === 'focus');
+        vList.classList.toggle('is-active', appState.viewType === 'list');
+      }
+
+      const aiBtn = document.getElementById('btn-toggle-all-ai');
+      if (aiBtn) {
+        aiBtn.classList.toggle('is-active', appState.showAllAI);
+        aiBtn.innerHTML = appState.showAllAI
+          ? `<i data-lucide="eye-off" aria-hidden="true" width="16" height="16"></i><span>Ẩn đáp án chung</span>`
+          : `<i data-lucide="sparkles" aria-hidden="true" width="16" height="16"></i><span>Mở đáp án &amp; A.I</span>`;
+      }
+    }
+
+    function renderAll() {
+      const filtered = getFilteredQuestions();
+      syncControlsUI();
+      renderKPIs();
+      renderExamBanner(filtered);
+      renderQuestions(filtered);
+      renderSidebar(filtered);
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'select' || tag === 'input' || tag === 'textarea') return;
+      if (appState.viewType !== 'focus') return;
+
+      const filtered = getFilteredQuestions();
+      if (filtered.length === 0) return;
+
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepQuestion(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepQuestion(-1);
+      } else {
+        const upper = e.key.toUpperCase();
+        if (upper === 'A' || upper === 'B' || upper === 'C' || upper === 'D') {
+          const activeQ = filtered[appState.currentIndex];
+          if (activeQ) selectOption(activeQ.id, upper);
+        }
+      }
+    });
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.answers) appState.answers = saved.answers;
+            if (Array.isArray(saved.bookmarks)) appState.bookmarks = saved.bookmarks;
+            if (saved.mode === 'practice' || saved.mode === 'exam') appState.mode = saved.mode;
+            if (typeof saved.examSubmitted === 'boolean') appState.examSubmitted = saved.examSubmitted;
+            if (saved.viewType === 'focus' || saved.viewType === 'list') appState.viewType = saved.viewType;
+            if (typeof saved.showAllAI === 'boolean') appState.showAllAI = saved.showAllAI;
+            if (saved.filters) {
+              appState.filters = {
+                topic: saved.filters.topic || 'all',
+                code: saved.filters.code || 'all',
+                status: saved.filters.status || 'all'
+              };
+            }
+            if (typeof saved.currentIndex === 'number') appState.currentIndex = saved.currentIndex;
+          }
+        }
+      } catch (e) {
+        // Fallback to clean initial state
+      }
+
+      renderAll();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore in standalone preview
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
